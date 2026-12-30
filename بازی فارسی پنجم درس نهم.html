@@ -1,0 +1,1051 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>بازی فارسی پنجم ـ درس نهم</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--ink:#4a235a;--pink:#ff5d8f;--hot:#e84393;--purple:#7c4dff;--blue:#29b6f6;--teal:#26a69a;--green:#66bb6a;--yellow:#ffca28;--orange:#ff9800;--shadow:0 10px 28px rgba(124,77,255,.20)}
+body{margin:0;font-family:Tahoma,"Segoe UI",Arial,sans-serif;color:var(--ink);min-height:100dvh;background:radial-gradient(circle at 8% 6%,rgba(255,202,40,.55) 0 90px,transparent 91px),radial-gradient(circle at 94% 12%,rgba(41,182,246,.45) 0 110px,transparent 111px),radial-gradient(circle at 88% 88%,rgba(255,93,143,.35) 0 120px,transparent 121px),radial-gradient(circle at 4% 92%,rgba(102,187,106,.35) 0 100px,transparent 101px),linear-gradient(160deg,#fff3fb,#e8f7ff 45%,#fff8e1);background-attachment:fixed}
+button,input{font:inherit}button{cursor:pointer;border:0;min-height:44px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--purple);outline-offset:2px}
+.wrap{width:min(1120px,100%);margin:0 auto;padding:10px 14px calc(24px + env(safe-area-inset-bottom,0px))}
+.topbar{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.92);border:3px solid #fff;border-radius:999px;box-shadow:var(--shadow);padding:5px 10px}
+.brand{font-weight:900;font-size:.95rem;display:flex;align-items:center;gap:6px;white-space:nowrap}.brand svg{width:34px;height:34px}
+.spacer{flex:1}
+.chip{display:inline-flex;align-items:center;gap:5px;background:#fff3e0;border:2px solid #ffe0b2;color:#7a4a00;border-radius:999px;padding:5px 11px;font-weight:800;font-size:.88rem;white-space:nowrap}
+.chip svg{width:18px;height:18px}
+.iconbtn{width:44px;height:44px;border-radius:50%;background:linear-gradient(145deg,var(--purple),var(--hot));color:#fff;font-size:1.15rem;box-shadow:0 5px 0 #5e35b1;display:grid;place-items:center;flex:none}
+.screen{display:none;animation:pop .35s ease}.screen.active{display:block}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.hero{margin-top:12px;background:linear-gradient(150deg,#fff,#fff0f6 55%,#e3f2fd);border:4px solid #fff;border-radius:34px;box-shadow:var(--shadow);padding:16px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:8px;border:3px dashed rgba(232,67,147,.35);border-radius:26px;pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:10px;align-items:center}
+h1{margin:4px 0 6px;font-size:clamp(1.8rem,6vw,3.3rem);line-height:1.3;color:#6a1b9a;text-shadow:0 3px 0 #f8bbd0}
+h2{margin:6px 0 10px;font-size:clamp(1.35rem,4.5vw,2.1rem);color:#6a1b9a}
+.lead{font-size:1.02rem;line-height:1.95;margin:6px 0}
+.teacher{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(90deg,#7c4dff,#e84393);color:#fff;font-weight:900;border-radius:999px;padding:8px 16px;box-shadow:0 5px 0 #5e35b1;margin:6px 0}
+.hero-art{width:100%;height:auto;max-height:360px}
+.entry-card{position:relative;background:#fff;border-radius:26px;border:3px solid #f3e5f5;box-shadow:0 8px 20px rgba(106,27,154,.12);padding:14px;margin-top:12px}
+label.flabel{font-weight:900;display:block;margin-bottom:7px}
+#nameInput{width:100%;border:3px solid #ce93d8;border-radius:16px;padding:12px 14px;font-size:1.1rem;background:#fff8ff;color:var(--ink);min-height:52px}
+.gender-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.gender{border:3px solid #e1bee7;background:#fff;border-radius:22px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:900;font-size:1.05rem;color:var(--ink);transition:.18s}
+.gender svg{width:86px;height:96px}
+.gender.sel{border-color:var(--hot);background:#fff0f6;box-shadow:0 0 0 4px #f8bbd0;transform:translateY(-2px)}
+.bigbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(145deg,#ff8a65,#e84393);color:#fff;font-weight:900;font-size:1.12rem;border-radius:999px;padding:13px 28px;box-shadow:0 6px 0 #ad1457;transition:.15s}
+.bigbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #ad1457}
+.bigbtn.blue{background:linear-gradient(145deg,#29b6f6,#7c4dff);box-shadow:0 6px 0 #4527a0}
+.bigbtn.green{background:linear-gradient(145deg,#66bb6a,#26a69a);box-shadow:0 6px 0 #2e7d32}
+.bigbtn.gold{background:linear-gradient(145deg,#ffca28,#ff9800);box-shadow:0 6px 0 #e65100;color:#5d3200}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+.hint{font-size:.9rem;color:#7b5a8c;line-height:1.9}.center{text-align:center}
+.map-head{margin-top:12px;background:linear-gradient(150deg,#fff,#fff8e1);border:4px solid #fff;border-radius:28px;box-shadow:var(--shadow);padding:14px 18px;position:relative;overflow:hidden}
+.map-head h2{margin:2px 0}.map-head p{margin:4px 0;line-height:1.9}
+.map-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:14px}
+.game-card{border:0;text-align:right;border-radius:28px;padding:16px;color:#fff;box-shadow:var(--shadow);position:relative;overflow:hidden;display:flex;gap:12px;align-items:center;min-height:150px;transition:.18s;width:100%}
+.game-card:hover{transform:translateY(-3px)}
+.game-card .art{width:118px;height:118px;flex:none;background:rgba(255,255,255,.92);border-radius:24px;padding:6px}
+.game-card h3{margin:2px 0 5px;font-size:1.3rem}.game-card p{margin:0;line-height:1.85;font-size:.94rem}
+.game-card .meta{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}
+.game-card .meta span{background:rgba(255,255,255,.94);color:#6a1b9a;border-radius:999px;padding:3px 10px;font-size:.82rem;font-weight:900}
+.g1c{background:linear-gradient(140deg,#29b6f6,#7c4dff)}.g2c{background:linear-gradient(140deg,#26a69a,#66bb6a)}
+.g3c{background:linear-gradient(140deg,#ff9800,#e84393)}.g4c{background:linear-gradient(140deg,#7c4dff,#3949ab)}
+.report-card{margin-top:14px;width:100%;border-radius:28px;padding:16px;background:linear-gradient(140deg,#fff8e1,#fff);border:4px dashed #ffb300;box-shadow:var(--shadow);display:flex;align-items:center;gap:14px;text-align:right;color:var(--ink)}
+.report-card svg{width:92px;height:92px;flex:none}.report-card h3{margin:2px 0;font-size:1.3rem;color:#e65100}.report-card p{margin:0;line-height:1.85}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.tab{background:#fff;border:3px solid #e1bee7;color:#6a1b9a;font-weight:900;border-radius:999px;padding:9px 16px;box-shadow:0 4px 0 #ce93d8}
+.tab.sel{background:linear-gradient(145deg,#7c4dff,#e84393);color:#fff;border-color:#fff;box-shadow:0 4px 0 #5e35b1}
+.lesson-panel{display:none;background:#fff;border-radius:28px;border:4px solid #fff;box-shadow:var(--shadow);padding:16px 18px;line-height:2}
+.lesson-panel.active{display:block}
+.lesson-panel h3{margin:2px 0 8px;color:#6a1b9a;font-size:1.25rem}
+.vocab-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.vocab{background:#fff8ff;border:2px solid #f3e5f5;border-radius:16px;padding:8px 12px;font-weight:700}
+.vocab b{color:#c2185b}
+.note{background:#fff8e1;border:3px dashed #ffca28;border-radius:20px;padding:12px 16px;line-height:1.95;font-weight:700;margin-top:12px}
+.game-head{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.game-head h2{margin:0;flex:1;min-width:140px}
+.backbtn{background:#fff;border:3px solid #e1bee7;color:#6a1b9a;font-weight:900;border-radius:999px;padding:8px 16px;box-shadow:0 4px 0 #ce93d8}
+.hud{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}
+.progress{height:18px;background:#ede7f6;border-radius:999px;overflow:hidden;border:2px solid #fff;box-shadow:inset 0 2px 5px rgba(0,0,0,.12)}
+.progress>i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,#ffca28 0 14px,#ff9800 14px 28px);border-radius:999px;transition:width .35s}
+.scene{margin-top:10px;border-radius:26px;border:4px solid #fff;box-shadow:var(--shadow);overflow:hidden;background:#e1f5fe}
+.scene{background:linear-gradient(180deg,#b3e5fc,#fff8e1)}
+.scene svg{display:block;width:100%;height:min(210px,27.6vw)}
+.qcard{background:#fff;border-radius:26px;border:4px solid #ffca28;box-shadow:var(--shadow);padding:14px 16px;margin-top:10px;position:relative}
+.qcard:before{content:"";position:absolute;inset:6px;border:3px dashed #f8bbd0;border-radius:20px;pointer-events:none}
+.qtext{position:relative;font-size:1.14rem;line-height:1.95;font-weight:900;margin:2px 0 10px}
+.qtext .bigword{color:#c2185b;font-size:1.3rem}
+.opts{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{position:relative;text-align:center;font-weight:900;color:var(--ink);line-height:1.75;padding:12px 12px;transition:.18s;font-size:1rem;min-height:62px}
+.opt:hover{transform:translateY(-2px)}
+.opt:disabled{cursor:default;opacity:.95}
+.opt.right{outline:5px solid #43a047;outline-offset:-5px}
+.opt.wrong{outline:5px solid #e53935;outline-offset:-5px;opacity:.75}
+.opt .mark{position:absolute;top:-12px;inset-inline-start:-6px;width:30px;height:30px;border-radius:50%;display:none;place-items:center;color:#fff;font-weight:900;box-shadow:0 3px 8px rgba(0,0,0,.25);z-index:2}
+.opt.right .mark{display:grid;background:#43a047}.opt.wrong .mark{display:grid;background:#e53935}
+.opts.cloud .opt{background:radial-gradient(circle at 30% 30%,#fff 0 34%,transparent 35%),radial-gradient(circle at 68% 26%,#fff 0 38%,transparent 39%),linear-gradient(180deg,#fff,#e1f5fe);border:3px solid #81d4fa;border-radius:999px;box-shadow:0 6px 0 #4fc3f7;padding:14px 18px}
+.opts.cloud .opt.right{background:linear-gradient(180deg,#fffde7,#fff9c4);border-color:#ffb300;box-shadow:0 6px 0 #ff8f00}
+.opts.plank .opt{background:repeating-linear-gradient(90deg,#a1887f 0 46px,#8d6e63 46px 50px),linear-gradient(180deg,#bcaaa4,#8d6e63);background-blend-mode:multiply;border:3px solid #5d4037;border-radius:14px;color:#fff8e1;box-shadow:0 6px 0 #4e342e;text-shadow:0 2px 2px rgba(0,0,0,.45)}
+.opts.plank .opt.right{background:linear-gradient(180deg,#aed581,#66bb6a);border-color:#2e7d32;box-shadow:0 6px 0 #2e7d32}
+.opts.wagon .opt{background:linear-gradient(180deg,#fff 0 26%,#ffe0b2 27% 100%);border:3px solid #fb8c00;border-radius:18px 18px 10px 10px;box-shadow:0 6px 0 #e65100;padding-top:16px}
+.opts.wagon .opt:before{content:"";position:absolute;top:7px;inset-inline:14px;height:10px;border-radius:6px;background:repeating-linear-gradient(90deg,#b3e5fc 0 22px,#fff 22px 28px);border:2px solid #81d4fa}
+.opts.wagon .opt:after{content:"";position:absolute;bottom:-11px;inset-inline:16px;height:12px;background:radial-gradient(circle at 12px 6px,#37474f 0 6px,transparent 7px),radial-gradient(circle at calc(100% - 12px) 6px,#37474f 0 6px,transparent 7px)}
+.opts.wagon .opt.right{background:linear-gradient(180deg,#fff 0 26%,#c8e6c9 27% 100%);border-color:#43a047;box-shadow:0 6px 0 #2e7d32}
+.opts.ticket .opt{background:linear-gradient(135deg,#fff,#ede7f6);border:3px dashed #7c4dff;border-radius:16px;box-shadow:0 6px 0 #5e35b1}
+.opts.ticket .opt.right{background:linear-gradient(135deg,#fffde7,#fff9c4);border-color:#ffb300;box-shadow:0 6px 0 #ff8f00}
+.feedback{position:relative;display:none;margin-top:12px;border-radius:18px;padding:10px 14px;line-height:1.9;font-weight:800}
+.feedback.ok{display:block;background:#e8f5e9;border:2px solid #81c784}
+.feedback.no{display:block;background:#fff8e1;border:2px solid #ffca28}
+.nextrow{position:relative;display:none;justify-content:center;margin-top:10px}
+.nextrow.show{display:flex}
+.burst{position:absolute;pointer-events:none;z-index:5;animation:burst .9s ease forwards}
+@keyframes burst{0%{transform:scale(.4);opacity:1}100%{transform:scale(1.6) translateY(-34px);opacity:0}}
+.endbox{background:#fff;border-radius:30px;border:4px solid #ffca28;box-shadow:var(--shadow);padding:18px;margin-top:12px;text-align:center;position:relative;overflow:hidden}
+.endbox .art{width:min(340px,86vw);height:auto}
+.stars{display:flex;justify-content:center;gap:8px;margin:10px 0}
+.stars svg{width:58px;height:58px}.stars .off{opacity:.25;filter:grayscale(1)}
+.report-sheet{background:#fff;border-radius:30px;border:4px solid #ffca28;box-shadow:var(--shadow);padding:20px;margin-top:14px;position:relative;overflow:hidden}
+.report-sheet:before{content:"";position:absolute;inset:9px;border:3px dashed #f8bbd0;border-radius:22px;pointer-events:none}
+.report-sheet>*{position:relative}
+.report-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.report-head svg{width:84px;height:84px}.report-head h2{margin:0}
+table{width:100%;border-collapse:separate;border-spacing:0;margin-top:14px;overflow:hidden;border-radius:18px;border:3px solid #e1bee7}
+th{background:linear-gradient(90deg,#7c4dff,#e84393);color:#fff;padding:11px 8px;font-size:.98rem}
+td{padding:11px 8px;text-align:center;border-top:2px solid #f3e5f5;font-weight:700;line-height:1.7}
+tr:nth-child(even) td{background:#fff8ff}td:first-child{text-align:right;font-weight:900}
+.total-row td{background:#fff8e1!important;font-weight:900;color:#e65100}
+.stamp{width:158px;height:158px;margin:14px auto 4px;transform:rotate(-9deg);opacity:.94;display:block}
+.report-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+@media (max-width:720px){
+ .wrap{padding:6px 10px calc(12px + env(safe-area-inset-bottom,0px))}
+ .topbar{padding:4px 8px;gap:6px}.iconbtn{width:40px;height:40px;min-height:40px}
+ .chip{padding:4px 8px;font-size:.8rem}.brand{font-size:.86rem}
+ .hero{margin-top:8px;padding:12px;border-radius:26px}
+ .hero-grid{grid-template-columns:1fr;gap:2px}.hero-art{height:158px;max-height:158px;order:-1}
+ h1{font-size:1.66rem;margin:2px 0 4px}.lead{font-size:.92rem;line-height:1.7;margin:4px 0}
+ .teacher{padding:5px 13px;margin:3px 0;font-size:.92rem}.hint{font-size:.82rem;line-height:1.65}
+ .entry-card{padding:10px;margin-top:8px;border-radius:20px}
+ label.flabel{margin-bottom:5px}#nameInput{padding:9px 12px;min-height:48px;font-size:1rem}
+ .gender-row{gap:8px;margin:8px 0}.gender{padding:6px;border-radius:18px;font-size:.98rem}.gender svg{width:52px;height:60px}
+ .bigbtn{padding:10px 18px;font-size:1rem}.btnrow{gap:8px;margin-top:8px}
+ .map-head{padding:11px 14px}.map-head p{line-height:1.7;font-size:.93rem}
+ .map-grid{gap:10px;margin-top:10px}
+ .game-card{min-height:0;padding:10px;border-radius:24px;gap:6px;flex-direction:column;align-items:stretch;text-align:center}
+ .game-card .art{width:100%;height:72px;border-radius:18px}.game-card h3{font-size:1.02rem;line-height:1.6;min-height:52px;display:flex;align-items:center;justify-content:center}.game-card p{display:none}
+ .game-card .meta{justify-content:center;margin-top:4px}
+ .map-head .btnrow{margin-top:6px}.map-head .bigbtn{padding:8px 14px;font-size:.92rem}
+ .report-card{padding:12px}.report-card svg{width:64px;height:64px}
+ .vocab-grid{grid-template-columns:1fr}
+ .game-head{margin-top:7px;gap:6px}.game-head h2{font-size:1.24rem}.backbtn{padding:6px 14px}
+ .hud{flex-wrap:nowrap;gap:5px;margin:6px 0}.hud .chip{white-space:nowrap}
+ .scene{margin-top:7px;border-radius:20px}
+ .qcard{padding:11px 12px;margin-top:8px;border-radius:20px}
+ .qtext{font-size:1.02rem;line-height:1.8;margin-bottom:8px}.qtext .bigword{font-size:1.16rem}
+ .opts{gap:12px 8px}.opt{min-height:56px;padding:9px 8px;font-size:.94rem;line-height:1.65}
+ .opts.cloud .opt{padding:11px 12px}.opts.wagon .opt{padding-top:15px}
+ .feedback{margin-top:9px;padding:8px 11px;line-height:1.75;font-size:.94rem}
+ .nextrow{margin-top:8px}
+ .stars svg{width:48px;height:48px}
+ th,td{padding:8px 5px;font-size:.9rem}
+}
+@media print{
+ body{background:#fff}.topbar,.no-print{display:none!important}
+ .wrap{padding:0}.report-sheet{box-shadow:none;margin:0}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gCheek" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb3c6"/><stop offset="1" stop-color="#ff8fab" stop-opacity=".2"/></linearGradient>
+<linearGradient id="gCream" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6e3"/><stop offset="1" stop-color="#ffe3b3"/></linearGradient>
+<linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#81d4fa"/><stop offset="1" stop-color="#e1f5fe"/></linearGradient>
+<linearGradient id="gFox" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffab40"/><stop offset="1" stop-color="#f4511e"/></linearGradient>
+
+<symbol id="svg-pash" viewBox="0 0 200 200">
+ <g fill="url(#gCream)" stroke="#e0aa6e" stroke-width="4"><circle cx="100" cy="104" r="66"/><circle cx="46" cy="78" r="26"/><circle cx="154" cy="78" r="26"/><circle cx="58" cy="140" r="26"/><circle cx="142" cy="140" r="26"/><circle cx="100" cy="44" r="30"/></g>
+ <circle cx="52" cy="46" r="17" fill="#ffe3b3" stroke="#e0aa6e" stroke-width="4"/><circle cx="148" cy="46" r="17" fill="#ffe3b3" stroke="#e0aa6e" stroke-width="4"/>
+ <circle cx="52" cy="46" r="8" fill="#ffb3c6"/><circle cx="148" cy="46" r="8" fill="#ffb3c6"/>
+ <ellipse cx="100" cy="104" rx="48" ry="44" fill="#fffaf0"/>
+ <circle cx="80" cy="96" r="8" fill="#4a235a"/><circle cx="120" cy="96" r="8" fill="#4a235a"/>
+ <circle cx="83" cy="93" r="3" fill="#fff"/><circle cx="123" cy="93" r="3" fill="#fff"/>
+ <ellipse cx="64" cy="112" rx="12" ry="8" fill="url(#gCheek)"/><ellipse cx="136" cy="112" rx="12" ry="8" fill="url(#gCheek)"/>
+ <path d="M90 112 Q100 121 110 112" fill="none" stroke="#a85b2a" stroke-width="4" stroke-linecap="round"/>
+ <path d="M100 158 C84 140 64 148 66 162 C68 176 86 182 100 192 C114 182 132 176 134 162 C136 148 116 140 100 158Z" fill="#ffca28" stroke="#ff8f00" stroke-width="4"/>
+ <path d="M78 156 C80 150 86 148 90 151" fill="none" stroke="#fff8e1" stroke-width="5" stroke-linecap="round"/>
+</symbol>
+
+<symbol id="svg-girl" viewBox="0 0 180 210">
+ <path d="M42 196 L58 128 L122 128 L138 196 Q90 208 42 196Z" fill="#ab47bc" stroke="#7b1fa2" stroke-width="4"/>
+ <path d="M58 132 Q90 148 122 132 L128 168 Q90 180 52 168Z" fill="#ce93d8"/>
+ <rect x="118" y="128" width="34" height="52" rx="12" fill="#ff5d8f" stroke="#c2185b" stroke-width="4"/>
+ <path d="M126 128 Q135 112 144 128" fill="none" stroke="#c2185b" stroke-width="5"/><circle cx="135" cy="152" r="9" fill="#ffca28"/>
+ <path d="M90 8 C48 8 34 44 38 84 C40 116 58 140 90 140 C122 140 140 116 142 84 C146 44 132 8 90 8Z" fill="#ff8fab" stroke="#e84393" stroke-width="4"/>
+ <g fill="#fff"><circle cx="56" cy="34" r="6"/><circle cx="124" cy="30" r="6"/><circle cx="48" cy="78" r="5"/><circle cx="132" cy="80" r="5"/><circle cx="90" cy="18" r="5"/></g>
+ <g fill="#ffca28"><circle cx="56" cy="34" r="2.4"/><circle cx="124" cy="30" r="2.4"/><circle cx="48" cy="78" r="2"/><circle cx="132" cy="80" r="2"/><circle cx="90" cy="18" r="2"/></g>
+ <ellipse cx="90" cy="76" rx="36" ry="40" fill="#ffe0d1"/>
+ <path d="M54 62 Q90 34 126 62 Q122 40 90 38 Q58 40 54 62Z" fill="#6d4c41"/>
+ <circle cx="76" cy="78" r="6.5" fill="#4a235a"/><path d="M98 78 Q105 72 112 78" fill="none" stroke="#4a235a" stroke-width="4" stroke-linecap="round"/>
+ <circle cx="78" cy="75" r="2.2" fill="#fff"/>
+ <ellipse cx="66" cy="92" rx="9" ry="6" fill="url(#gCheek)"/><ellipse cx="114" cy="92" rx="9" ry="6" fill="url(#gCheek)"/>
+ <path d="M80 96 Q90 105 100 96" fill="none" stroke="#c2185b" stroke-width="4" stroke-linecap="round"/>
+ <path d="M46 138 Q26 122 30 102" fill="none" stroke="#ffe0d1" stroke-width="13" stroke-linecap="round"/><circle cx="31" cy="98" r="10" fill="#ffe0d1"/>
+ <rect x="8" y="74" width="30" height="40" rx="5" fill="#7c4dff" stroke="#4527a0" stroke-width="3" transform="rotate(-10 23 94)"/>
+ <path d="M16 84 L32 82 M15 94 L31 92" stroke="#fff" stroke-width="3"/>
+</symbol>
+
+<symbol id="svg-boy" viewBox="0 0 180 210">
+ <path d="M52 196 L58 128 L122 128 L128 196 Q90 206 52 196Z" fill="#5c6bc0" stroke="#3949ab" stroke-width="4"/>
+ <path d="M56 128 L78 116 L90 142 L102 116 L124 128 L118 176 L62 176Z" fill="#29b6f6" stroke="#0277bd" stroke-width="4"/>
+ <path d="M78 116 L90 142 L102 116 L96 108 L84 108Z" fill="#fff"/><path d="M90 122 L84 136 L90 160 L96 136Z" fill="#e84393"/>
+ <rect x="24" y="128" width="32" height="50" rx="12" fill="#ff9800" stroke="#e65100" stroke-width="4"/><circle cx="40" cy="152" r="8" fill="#29b6f6"/>
+ <ellipse cx="90" cy="70" rx="40" ry="44" fill="#ffe0d1"/>
+ <path d="M48 66 C42 26 66 12 90 14 C118 12 140 28 132 68 C124 44 112 40 104 52 C96 36 76 36 68 52 C58 40 50 50 48 66Z" fill="#6d4c41"/>
+ <circle cx="75" cy="76" r="6.5" fill="#4a235a"/><path d="M98 76 Q105 70 112 76" fill="none" stroke="#4a235a" stroke-width="4" stroke-linecap="round"/>
+ <circle cx="77" cy="73" r="2.2" fill="#fff"/>
+ <ellipse cx="64" cy="90" rx="9" ry="6" fill="url(#gCheek)"/><ellipse cx="116" cy="90" rx="9" ry="6" fill="url(#gCheek)"/>
+ <path d="M79 94 Q90 104 101 94" fill="none" stroke="#c2185b" stroke-width="4" stroke-linecap="round"/>
+ <path d="M126 134 Q148 118 146 96" fill="none" stroke="#ffe0d1" stroke-width="13" stroke-linecap="round"/><circle cx="146" cy="90" r="11" fill="#ffe0d1"/>
+</symbol>
+
+<symbol id="svg-fox" viewBox="0 0 200 200">
+ <path d="M150 150 C186 138 192 96 168 74 C186 116 168 160 128 172Z" fill="url(#gFox)" stroke="#bf360c" stroke-width="4"/>
+ <path d="M168 74 C186 116 168 160 128 172 C152 150 158 108 150 84Z" fill="#fff3e0"/>
+ <ellipse cx="92" cy="150" rx="52" ry="40" fill="url(#gFox)" stroke="#bf360c" stroke-width="4"/>
+ <ellipse cx="92" cy="158" rx="30" ry="28" fill="#fff3e0"/>
+ <path d="M40 62 L30 14 L74 40Z" fill="url(#gFox)" stroke="#bf360c" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M144 62 L154 14 L110 40Z" fill="url(#gFox)" stroke="#bf360c" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M44 52 L39 28 L62 42Z" fill="#4e342e"/><path d="M140 52 L145 28 L122 42Z" fill="#4e342e"/>
+ <ellipse cx="92" cy="82" rx="58" ry="50" fill="url(#gFox)" stroke="#bf360c" stroke-width="4"/>
+ <path d="M48 96 Q92 132 136 96 Q128 140 92 142 Q56 140 48 96Z" fill="#fff3e0"/>
+ <circle cx="68" cy="78" r="7" fill="#3e2723"/><circle cx="116" cy="78" r="7" fill="#3e2723"/>
+ <circle cx="70" cy="75" r="2.4" fill="#fff"/><circle cx="118" cy="75" r="2.4" fill="#fff"/>
+ <ellipse cx="92" cy="112" rx="11" ry="8" fill="#3e2723"/>
+ <path d="M92 120 Q92 130 80 130 M92 120 Q92 130 104 130" fill="none" stroke="#bf360c" stroke-width="4" stroke-linecap="round"/>
+ <ellipse cx="52" cy="100" rx="11" ry="7" fill="url(#gCheek)"/><ellipse cx="132" cy="100" rx="11" ry="7" fill="url(#gCheek)"/>
+</symbol>
+
+<symbol id="svg-crow" viewBox="0 0 200 200">
+ <path d="M128 150 L176 188 L140 192 L158 160Z" fill="#263238" stroke="#102027" stroke-width="4" stroke-linejoin="round"/>
+ <ellipse cx="92" cy="128" rx="54" ry="58" fill="#37474f" stroke="#102027" stroke-width="4"/>
+ <ellipse cx="92" cy="140" rx="34" ry="40" fill="#546e7a"/>
+ <path d="M48 108 Q18 140 44 172 Q66 140 62 112Z" fill="#263238" stroke="#102027" stroke-width="4"/>
+ <circle cx="92" cy="62" r="42" fill="#37474f" stroke="#102027" stroke-width="4"/>
+ <path d="M58 34 Q70 12 92 22 Q78 28 76 40Z" fill="#263238"/>
+ <circle cx="76" cy="58" r="7" fill="#fff"/><circle cx="108" cy="58" r="7" fill="#fff"/>
+ <circle cx="77" cy="59" r="3.6" fill="#102027"/><circle cx="107" cy="59" r="3.6" fill="#102027"/>
+ <path d="M74 76 Q92 66 110 76 L92 102Z" fill="#ffb300" stroke="#e65100" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M74 76 Q92 84 110 76" fill="none" stroke="#e65100" stroke-width="3"/>
+ <ellipse cx="60" cy="76" rx="10" ry="6" fill="url(#gCheek)"/><ellipse cx="124" cy="76" rx="10" ry="6" fill="url(#gCheek)"/>
+</symbol>
+
+<symbol id="svg-woodpecker" viewBox="0 0 200 200">
+ <path d="M126 148 L168 190 L132 194 L148 158Z" fill="#263238" stroke="#102027" stroke-width="4" stroke-linejoin="round"/>
+ <ellipse cx="92" cy="130" rx="52" ry="56" fill="#fff" stroke="#90a4ae" stroke-width="4"/>
+ <ellipse cx="92" cy="142" rx="32" ry="38" fill="#fff8e1"/>
+ <path d="M50 104 Q22 140 48 174 Q70 138 64 108Z" fill="#263238" stroke="#102027" stroke-width="4"/>
+ <circle cx="52" cy="132" r="6" fill="#fff"/><circle cx="46" cy="152" r="5" fill="#fff"/>
+ <circle cx="92" cy="64" r="42" fill="#fff" stroke="#90a4ae" stroke-width="4"/>
+ <path d="M52 58 C52 24 132 24 132 58 C118 40 66 40 52 58Z" fill="#e53935" stroke="#b71c1c" stroke-width="4"/>
+ <path d="M92 22 Q104 4 122 10 Q106 16 102 30Z" fill="#e53935" stroke="#b71c1c" stroke-width="3"/>
+ <circle cx="76" cy="62" r="7" fill="#263238"/><circle cx="108" cy="62" r="7" fill="#263238"/>
+ <circle cx="78" cy="59" r="2.4" fill="#fff"/><circle cx="110" cy="59" r="2.4" fill="#fff"/>
+ <path d="M72 80 Q92 70 112 80 L92 108Z" fill="#37474f" stroke="#102027" stroke-width="4" stroke-linejoin="round"/>
+ <ellipse cx="60" cy="80" rx="10" ry="6" fill="url(#gCheek)"/><ellipse cx="124" cy="80" rx="10" ry="6" fill="url(#gCheek)"/>
+</symbol>
+
+<symbol id="svg-stewardess" viewBox="0 0 180 210">
+ <path d="M48 200 L60 126 L120 126 L132 200Z" fill="#283593" stroke="#1a237e" stroke-width="4"/>
+ <path d="M60 126 L90 150 L120 126 L112 108 L68 108Z" fill="#3949ab"/>
+ <path d="M90 132 L80 118 L90 108 L100 118Z" fill="#ffca28"/>
+ <path d="M90 6 C52 6 40 40 44 78 C47 108 64 128 90 128 C116 128 133 108 136 78 C140 40 128 6 90 6Z" fill="#283593" stroke="#1a237e" stroke-width="4"/>
+ <path d="M58 34 Q90 16 122 34 L118 20 Q90 6 62 20Z" fill="#ffca28"/>
+ <ellipse cx="90" cy="72" rx="34" ry="38" fill="#ffe0d1"/>
+ <path d="M56 60 Q90 34 124 60 Q120 38 90 36 Q60 38 56 60Z" fill="#4e342e"/>
+ <circle cx="77" cy="74" r="6" fill="#263238"/><circle cx="103" cy="74" r="6" fill="#263238"/>
+ <circle cx="79" cy="71" r="2" fill="#fff"/><circle cx="105" cy="71" r="2" fill="#fff"/>
+ <path d="M68 64 Q77 59 86 64 M94 64 Q103 59 112 64" fill="none" stroke="#4e342e" stroke-width="3.5" stroke-linecap="round"/>
+ <ellipse cx="67" cy="88" rx="9" ry="6" fill="url(#gCheek)"/><ellipse cx="113" cy="88" rx="9" ry="6" fill="url(#gCheek)"/>
+ <path d="M80 94 Q90 102 100 94" fill="none" stroke="#c2185b" stroke-width="4" stroke-linecap="round"/>
+ <path d="M124 138 Q148 124 150 100" fill="none" stroke="#ffe0d1" stroke-width="12" stroke-linecap="round"/>
+ <path d="M150 100 L150 78" stroke="#ffe0d1" stroke-width="9" stroke-linecap="round"/>
+ <rect x="26" y="132" width="34" height="46" rx="6" fill="#37474f" stroke="#102027" stroke-width="3" transform="rotate(8 43 155)"/>
+ <rect x="32" y="140" width="22" height="28" rx="3" fill="#b3e5fc" transform="rotate(8 43 155)"/>
+</symbol>
+
+<symbol id="svg-plane" viewBox="0 0 240 140">
+ <path d="M18 84 Q14 62 44 56 L150 44 Q206 40 224 62 Q232 74 218 82 Q196 94 140 94 L52 96 Q24 96 18 84Z" fill="#fff" stroke="#90a4ae" stroke-width="4"/>
+ <path d="M30 60 L14 22 Q12 12 24 16 L58 34 L66 54Z" fill="#e84393" stroke="#ad1457" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M96 92 L70 128 Q66 136 78 134 L128 96Z" fill="#29b6f6" stroke="#0277bd" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M110 46 L138 16 Q144 10 148 18 L146 44Z" fill="#7c4dff" stroke="#4527a0" stroke-width="4" stroke-linejoin="round"/>
+ <g fill="#b3e5fc" stroke="#4fc3f7" stroke-width="2.5"><circle cx="78" cy="68" r="8"/><circle cx="104" cy="66" r="8"/><circle cx="130" cy="64" r="8"/><circle cx="156" cy="62" r="8"/><circle cx="182" cy="62" r="8"/></g>
+ <path d="M196 52 Q216 56 222 66 Q208 70 196 66Z" fill="#37474f"/>
+ <path d="M22 84 Q110 78 214 78" fill="none" stroke="#ffca28" stroke-width="7"/>
+ <circle cx="92" cy="104" r="9" fill="#37474f"/><circle cx="168" cy="100" r="9" fill="#37474f"/>
+</symbol>
+
+<symbol id="svg-book" viewBox="0 0 200 160">
+ <path d="M100 34 C78 16 44 14 22 24 L22 128 C44 118 78 120 100 138 C122 120 156 118 178 128 L178 24 C156 14 122 16 100 34Z" fill="#fff" stroke="#7c4dff" stroke-width="5" stroke-linejoin="round"/>
+ <path d="M100 34 L100 138" stroke="#7c4dff" stroke-width="4"/>
+ <path d="M22 24 C44 14 78 16 100 34 C122 16 156 14 178 24 L172 12 C148 2 120 6 100 20 C80 6 52 2 28 12Z" fill="#e84393" stroke="#ad1457" stroke-width="4" stroke-linejoin="round"/>
+ <g stroke="#ce93d8" stroke-width="5" stroke-linecap="round"><path d="M38 52 Q64 44 86 54"/><path d="M38 76 Q64 68 86 78"/><path d="M38 100 Q64 92 86 102"/><path d="M114 54 Q136 44 162 52"/><path d="M114 78 Q136 68 162 76"/><path d="M114 102 Q136 92 162 100"/></g>
+ <path d="M100 58 L106 72 L121 73 L109 82 L113 97 L100 88 L87 97 L91 82 L79 73 L94 72Z" fill="#ffca28" stroke="#ff8f00" stroke-width="3" stroke-linejoin="round"/>
+</symbol>
+
+<symbol id="svg-star" viewBox="0 0 100 100"><path d="M50 6 L62 36 L94 38 L69 58 L78 90 L50 71 L22 90 L31 58 L6 38 L38 36Z" fill="#ffca28" stroke="#ff8f00" stroke-width="5" stroke-linejoin="round"/><circle cx="42" cy="48" r="3.5" fill="#7a4a00"/><circle cx="58" cy="48" r="3.5" fill="#7a4a00"/><path d="M43 58 Q50 64 57 58" fill="none" stroke="#7a4a00" stroke-width="3.5" stroke-linecap="round"/></symbol>
+<symbol id="svg-coin" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#ffca28" stroke="#ff8f00" stroke-width="6"/><circle cx="50" cy="50" r="30" fill="#ffe082" stroke="#ffb300" stroke-width="3"/><path d="M50 32 L55 45 L69 46 L58 54 L62 68 L50 60 L38 68 L42 54 L31 46 L45 45Z" fill="#ff8f00"/></symbol>
+<symbol id="svg-heart" viewBox="0 0 100 92"><path d="M50 84 C20 62 8 44 12 26 C16 10 38 6 50 22 C62 6 84 10 88 26 C92 44 80 62 50 84Z" fill="#ff5d8f" stroke="#c2185b" stroke-width="5"/><path d="M28 26 C30 18 38 15 44 19" fill="none" stroke="#ffd6e7" stroke-width="6" stroke-linecap="round"/></symbol>
+<symbol id="svg-report" viewBox="0 0 120 120">
+ <rect x="18" y="10" width="84" height="100" rx="12" fill="#fff" stroke="#ffb300" stroke-width="5"/>
+ <path d="M18 34 L102 34" stroke="#ffb300" stroke-width="4"/>
+ <circle cx="38" cy="22" r="5" fill="#e84393"/><circle cx="60" cy="22" r="5" fill="#7c4dff"/><circle cx="82" cy="22" r="5" fill="#29b6f6"/>
+ <path d="M60 44 L65 56 L78 57 L68 65 L71 78 L60 70 L49 78 L52 65 L42 57 L55 56Z" fill="#ffca28" stroke="#ff8f00" stroke-width="3" stroke-linejoin="round"/>
+ <g stroke="#ce93d8" stroke-width="5" stroke-linecap="round"><path d="M34 90 L86 90"/><path d="M44 100 L76 100"/></g>
+</symbol>
+</defs></svg>
+
+<div class="wrap">
+ <div class="topbar no-print">
+  <span class="brand"><svg><use href="#svg-book"/></svg>فارسی پنجم ـ درس نهم</span>
+  <span class="spacer"></span>
+  <span class="chip"><svg><use href="#svg-star"/></svg><span id="totStars">۰</span></span>
+  <span class="chip"><svg><use href="#svg-coin"/></svg><span id="totCoins">۰</span></span>
+  <button class="iconbtn" id="soundBtn" aria-label="صدا">♪</button>
+ </div>
+
+ <!-- ENTRY -->
+ <section class="screen" id="screen-entry">
+  <div class="hero">
+   <div class="hero-grid">
+    <div>
+     <h1>بازی فارسی پنجم ـ درس نهم</h1>
+     <p class="lead"><b>«نام‌آوران دیروز، امروز، فردا»</b> تا <b>«گوش کن و بگو: پرواز روباه»</b><br>قهرمان، با پشمالو چهار بازی رنگی‌رنگی انجام بده: ابرهای واژه، پل مخالف و هم‌خانواده، قطار واژه‌سازی و جمله، و پرواز روباه!</p>
+     <span class="teacher">آموزگار سارا مرادنژاد</span>
+    </div>
+    <svg class="hero-art" viewBox="0 0 460 340" role="img" aria-label="پشمالو، روباه، کلاغ و دارکوب کنار هواپیما و کتاب">
+     <rect x="6" y="6" width="448" height="328" rx="30" fill="url(#gSky)"/>
+     <circle cx="404" cy="52" r="30" fill="#ffca28" stroke="#ff8f00" stroke-width="4"/>
+     <g fill="#fff" opacity=".92"><ellipse cx="86" cy="54" rx="52" ry="20"/><ellipse cx="120" cy="42" rx="38" ry="18"/><ellipse cx="330" cy="86" rx="46" ry="17"/></g>
+     <path d="M6 286 Q120 238 230 276 Q340 312 454 268 L454 334 L6 334Z" fill="#a5d6a7"/>
+     <path d="M6 306 Q140 268 260 300 Q370 328 454 296 L454 334 L6 334Z" fill="#66bb6a"/>
+     <g><circle cx="52" cy="300" r="7" fill="#ff5d8f"/><circle cx="96" cy="314" r="6" fill="#ffca28"/><circle cx="392" cy="308" r="7" fill="#ab47bc"/><circle cx="428" cy="292" r="6" fill="#ff5d8f"/></g>
+     <use href="#svg-plane" x="196" y="52" width="220" height="128"/>
+     <use href="#svg-book" x="18" y="196" width="150" height="120"/>
+     <use href="#svg-pash" x="150" y="150" width="150" height="150"/>
+     <use href="#svg-fox" x="292" y="168" width="132" height="132"/>
+     <use href="#svg-crow" x="96" y="86" width="86" height="86"/>
+     <use href="#svg-woodpecker" x="356" y="150" width="80" height="80"/>
+    </svg>
+   </div>
+   <div class="entry-card">
+    <label class="flabel" for="nameInput">نام قهرمان فارسی:</label>
+    <input id="nameInput" type="text" placeholder="نام و نام خانوادگی‌ات را بنویس" autocomplete="off" maxlength="40">
+    <div class="gender-row">
+     <button class="gender" id="genderGirl" type="button"><svg><use href="#svg-girl"/></svg>دخترک</button>
+     <button class="gender" id="genderBoy" type="button"><svg><use href="#svg-boy"/></svg>پسرک</button>
+    </div>
+    <div class="btnrow">
+     <button class="bigbtn" id="startBtn">شروع بازی قهرمان</button>
+     <button class="bigbtn blue" data-goto="screen-lesson">راهنمای بازی و درس‌نامه</button>
+    </div>
+    <p class="hint center" id="entryHint">هر چهار بازی برایت باز است قهرمان؛ هر کدام را دوست داری اول انجام بده!</p>
+   </div>
+  </div>
+ </section>
+
+ <!-- MAP -->
+ <section class="screen" id="screen-map">
+  <div class="map-head">
+   <h2 id="mapTitle">نقشهٔ بازی</h2>
+   <p>قهرمان، چهار ایستگاه رنگی منتظر تواند؛ در هر بازی <b>۵ سؤال</b> هست. ستاره و سکه جمع کن و در پایان کارنامه‌ات را با مهر خانم مرادنژاد بگیر!</p>
+   <span class="teacher">آموزگار سارا مرادنژاد</span>
+   <div class="btnrow" style="justify-content:flex-start">
+    <button class="bigbtn blue" data-goto="screen-lesson">واژه‌ها و نکته‌ها</button>
+    <button class="bigbtn green" data-goto="screen-entry">صفحهٔ ورود</button>
+   </div>
+  </div>
+  <div class="map-grid" id="mapGrid"></div>
+  <button class="report-card" data-goto="screen-report">
+   <svg><use href="#svg-report"/></svg>
+   <span><h3>کارنامهٔ قهرمان</h3><p>نتیجهٔ هر چهار بازی، مهر خانم مرادنژاد، تاریخ و ساعت؛ با دانلود PDF.</p></span>
+  </button>
+ </section>
+
+ <!-- LESSON -->
+ <section class="screen" id="screen-lesson">
+  <div class="game-head">
+   <button class="backbtn" data-goto="screen-map">نقشهٔ بازی</button>
+   <h2>واژه‌ها و نکته‌ها</h2>
+   <button class="backbtn" data-goto="screen-entry">ورود</button>
+  </div>
+  <p class="hint">قهرمان، اول هر بخش را بخوان، بعد بازی‌اش را انجام بده. هر چهار بازی باز است!</p>
+  <div class="tabs" id="lessonTabs">
+   <button class="tab sel" data-tab="0">واژه‌های جدید</button>
+   <button class="tab" data-tab="1">مخالف و هم‌خانواده</button>
+   <button class="tab" data-tab="2">واژه‌سازی و جمله</button>
+   <button class="tab" data-tab="3">پرواز روباه</button>
+  </div>
+
+  <div class="lesson-panel active">
+   <h3>واژه‌های جدید درس نهم</h3>
+   <div class="vocab-grid">
+    <div class="vocab"><b>موضوع:</b> مطلب</div><div class="vocab"><b>خوش‌نما:</b> زیبا و آراسته</div>
+    <div class="vocab"><b>خیره:</b> زل زدن</div><div class="vocab"><b>محو شدن:</b> با تمام وجود تماشا کردن</div>
+    <div class="vocab"><b>بزرگ‌مردان:</b> مردان بزرگ</div><div class="vocab"><b>دیروز و امروز:</b> گذشته و آینده</div>
+    <div class="vocab"><b>جلب کرد:</b> جذب کرد</div><div class="vocab"><b>معاصر:</b> هم‌زمان و هم‌دوره</div>
+    <div class="vocab"><b>هسته‌ای:</b> مربوط به انرژی هسته‌ای</div><div class="vocab"><b>لحن:</b> نوع آهنگ</div>
+    <div class="vocab"><b>نگاهم دوخته شد:</b> کنایه از زل زدن</div><div class="vocab"><b>تحویل دادم:</b> سپردم</div>
+    <div class="vocab"><b>روانه شدیم:</b> حرکت کردیم</div><div class="vocab"><b>منظم:</b> مرتب</div>
+    <div class="vocab"><b>چیده شده بود:</b> مرتب شده بود</div><div class="vocab"><b>مزاحم نمی‌شوم:</b> زحمت نمی‌دهم</div>
+    <div class="vocab"><b>متوجه کرد:</b> توجهش را جلب کرد</div><div class="vocab"><b>دلاوران:</b> جنگجویان و دلیران</div>
+    <div class="vocab"><b>کشمکش:</b> دعوا</div><div class="vocab"><b>فصل کتاب:</b> قسمتی از کتاب</div>
+    <div class="vocab"><b>فناوری:</b> بهره از دانش جدید در کارهای صنعتی و کشاورزی و پزشکی</div>
+    <div class="vocab"><b>جالب:</b> جذاب و شایسته</div><div class="vocab"><b>تعریف:</b> بازگو کردن، معنی کردن</div>
+    <div class="vocab"><b>ناگزیر:</b> حتماً</div><div class="vocab"><b>ان‌شاءالله:</b> اگر خدا بخواهد</div>
+   </div>
+   <div class="btnrow"><button class="bigbtn" data-play="0">بازی ابرهای واژه</button></div>
+  </div>
+
+  <div class="lesson-panel">
+   <h3>واژگان مخالف</h3>
+   <div class="vocab-grid">
+    <div class="vocab">بلندتر ≠ کوتاه‌تر</div><div class="vocab">ایستاد ≠ حرکت کرد</div>
+    <div class="vocab">مناسب ≠ نامناسب</div><div class="vocab">گذشته ≠ حال</div>
+    <div class="vocab">بیشتر ≠ کمتر</div><div class="vocab">پشت ≠ جلو، روی</div>
+    <div class="vocab">امروز ≠ دیروز</div><div class="vocab">خوش‌اخلاق ≠ بداخلاق</div>
+    <div class="vocab">منظم ≠ نامنظم</div><div class="vocab">برخاست ≠ نشست</div>
+   </div>
+   <h3 style="margin-top:14px">واژگان هم‌خانواده</h3>
+   <div class="vocab-grid">
+    <div class="vocab"><b>گفت:</b> گفتار، گفتگو</div><div class="vocab"><b>معاصر:</b> عصر</div>
+    <div class="vocab"><b>جمع:</b> مجموع، جمیع</div><div class="vocab"><b>منظم:</b> ناظم، نظم</div>
+    <div class="vocab"><b>مخصوص:</b> خاص، خصوص</div><div class="vocab"><b>لطف:</b> الطاف، لطیف</div>
+    <div class="vocab"><b>صبر:</b> صابر، صبور</div>
+   </div>
+   <div class="btnrow"><button class="bigbtn green" data-play="1">بازی پل مخالف و هم‌خانواده</button></div>
+  </div>
+
+  <div class="lesson-panel">
+   <h3>واژه‌سازی و ترکیب کلمه‌ها</h3>
+   <div class="vocab-grid">
+    <div class="vocab">خوش + نما = <b>خوش‌نما</b></div><div class="vocab">سپاس + گزار = <b>سپاس‌گزار</b>؛ کسی که سپاس می‌گوید</div>
+    <div class="vocab">نام + آور = <b>نام‌آور</b></div><div class="vocab">کتاب + فروش = <b>کتاب‌فروش</b>؛ کسی که کتاب می‌فروشد</div>
+    <div class="vocab">پر + امید = <b>پرامید</b>؛ آرزو و امید فراوان</div><div class="vocab">خدا + حافظ = <b>خداحافظ</b>؛ بدرود</div>
+    <div class="vocab"><b>دانش‌آموز:</b> کسی که در مدرسه درس می‌خواند</div>
+    <div class="vocab">این باغچه با گل‌های رنگارنگ، خوش‌نما شده است.</div>
+    <div class="vocab">نام‌آوران کشورمان مایهٔ افتخارند.</div><div class="vocab">او دانش‌آموزی پرامید است.</div>
+   </div>
+   <h3 style="margin-top:14px">جملهٔ کوتاه و جملهٔ گسترش‌یافته</h3>
+   <p><b>جملهٔ کوتاه</b> پیام اصلی را با واژه‌های کم بیان می‌کند.<br><b>جملهٔ گسترش‌یافته</b> با افزودن واژه‌ها و عبارت‌های مناسب، اطلاعات بیشتری می‌دهد.</p>
+   <div class="vocab-grid">
+    <div class="vocab">«حیاط قصر پر از گل بود.» ← جملهٔ <b>کوتاه</b></div>
+    <div class="vocab">«سام جوان زورمند با قامتی بلند و مویی سپید، اسب سپیدش را به میدان آورد.» ← جملهٔ <b>گسترش‌یافته</b></div>
+    <div class="vocab">«پرنده پرواز کرد.» ← «پرندهٔ زیبا از روی شاخهٔ بلند درخت پرواز کرد.»</div>
+    <div class="vocab">«باران بارید.» ← «باران پاییزی، آرام و پیوسته بارید.»</div>
+    <div class="vocab">«دانش‌آموز کتاب خواند.» ← «دانش‌آموز کوشا، کتاب جذابی را با دقت خواند.»</div>
+    <div class="vocab">«در دشتی بزرگ، پرنده‌ای با بال‌های زیبا و خوش‌آب‌ورنگ زندگی می‌کرد.» ← کوتاه: «پرنده‌ای زندگی می‌کرد.»</div>
+    <div class="vocab">«دخترک مهربان با شوق فراوان به باغ سرسبز رفت.» ← کوتاه: «دخترک به باغ رفت.»</div>
+   </div>
+   <div class="note">هنگام گسترش جمله می‌توانیم صفت، قید، گروه‌های اسمی و جمله‌های اضافی اضافه کنیم؛ مانند: زیبا، بزرگ، آرام، با دقت، در حیاط مدرسه و…</div>
+   <div class="btnrow"><button class="bigbtn gold" data-play="2">بازی قطار واژه‌سازی و جمله</button></div>
+  </div>
+
+  <div class="lesson-panel">
+   <h3>گوش کن و بگو: پرواز روباه</h3>
+   <div class="vocab-grid">
+    <div class="vocab"><b>شخصیت‌های داستان:</b> روباه، کلاغ و دارکوب</div>
+    <div class="vocab"><b>زمان سفر:</b> زمان‌های خیلی خیلی قدیم، پیش از اختراع اتوبوس</div>
+    <div class="vocab"><b>مسیر سفر:</b> از سمرقند به بخارا</div>
+    <div class="vocab"><b>دلیل اخراج روباه:</b> روباه با شوخی‌های بی‌جا، مهماندار را ناراحت کرد.</div>
+    <div class="vocab"><b>ضرب‌المثل‌ها:</b> «کبوتر با کبوتر، باز با باز» و «با دم شیر بازی کردن»</div>
+    <div class="vocab"><b>گریهٔ روباه:</b> چون فهمید مهماندار می‌خواهد او را از هواپیما بیرون بیندازد.</div>
+    <div class="vocab"><b>چرا کلاغ و دارکوب اخراج نشدند؟</b> چون خودشان پرنده بودند و در قانون هواپیمایی‌ها احترام پرنده‌ها بسیار واجب است.</div>
+    <div class="vocab"><b>سرانجام روباه:</b> روی سقف یک مرغ‌دانی افتاد و شکمی از عزا درآورد.</div>
+   </div>
+   <div class="btnrow"><button class="bigbtn blue" data-play="3">بازی پرواز روباه</button></div>
+  </div>
+ </section>
+
+ <!-- GAME -->
+ <section class="screen" id="screen-game">
+  <div class="game-head">
+   <button class="backbtn" data-goto="screen-map">نقشهٔ بازی</button>
+   <h2 id="gameTitle">بازی</h2>
+  </div>
+  <div class="hud">
+   <span class="chip" id="hudQ">سؤال ۱ از ۵</span>
+   <span class="chip"><svg><use href="#svg-star"/></svg><span id="hudStars">۰</span></span>
+   <span class="chip"><svg><use href="#svg-coin"/></svg><span id="hudCoins">۰</span></span>
+   <span class="chip" id="hudScore">امتیاز: ۰</span>
+  </div>
+  <div class="progress"><i id="progBar"></i></div>
+  <div id="playArea">
+   <div class="scene" id="scene"></div>
+   <div class="qcard" id="qcard">
+    <p class="qtext" id="qtext"></p>
+    <div class="opts" id="opts"></div>
+    <div class="feedback" id="feedback"></div>
+    <div class="nextrow" id="nextRow"><button class="bigbtn green" id="nextBtn">سؤال بعدی</button></div>
+   </div>
+  </div>
+  <div class="endbox" id="endBox" style="display:none"></div>
+ </section>
+
+ <!-- REPORT -->
+ <section class="screen" id="screen-report">
+  <div class="game-head no-print">
+   <button class="backbtn" data-goto="screen-map">نقشهٔ بازی</button>
+   <h2>کارنامهٔ قهرمان</h2>
+  </div>
+  <div class="report-sheet" id="reportSheet">
+   <div class="report-head">
+    <svg><use href="#svg-pash"/></svg>
+    <div>
+     <h2>کارنامهٔ بازی فارسی پنجم ـ درس نهم</h2>
+     <p class="lead" style="margin:2px 0">«نام‌آوران دیروز، امروز، فردا» تا «گوش کن و بگو: پرواز روباه»</p>
+     <span class="teacher">آموزگار: سارا مرادنژاد</span>
+    </div>
+   </div>
+   <div class="report-meta">
+    <span class="chip">نام دانش‌آموز: <b id="repName">قهرمان</b></span>
+    <span class="chip">تاریخ: <b id="repDate">—</b></span>
+    <span class="chip">ساعت: <b id="repTime">—</b></span>
+   </div>
+   <table>
+    <thead><tr><th>بازی</th><th>نمره از ۵</th><th>ستاره</th><th>سکه</th></tr></thead>
+    <tbody id="repBody"></tbody>
+   </table>
+   <p class="center" id="repMsg" style="font-weight:900;line-height:2"></p>
+   <svg class="stamp" viewBox="0 0 200 200" role="img" aria-label="مهر آموزگار خانم مرادنژاد">
+    <circle cx="100" cy="100" r="94" fill="rgba(227,242,253,.55)" stroke="#1565c0" stroke-width="5"/>
+    <circle cx="100" cy="100" r="78" fill="none" stroke="#1565c0" stroke-width="2.5" stroke-dasharray="7 7"/>
+    <path d="M100 34 L105 47 L119 48 L108 57 L112 71 L100 62 L88 71 L92 57 L81 48 L95 47Z" fill="#1565c0"/>
+    <text x="100" y="98" text-anchor="middle" font-size="21" font-weight="bold" fill="#1565c0">مهر آموزگار</text>
+    <text x="100" y="128" text-anchor="middle" font-size="24" font-weight="bold" fill="#1565c0">خانم مرادنژاد</text>
+    <text x="100" y="154" text-anchor="middle" font-size="15" fill="#1565c0">آفرین قهرمان فارسی</text>
+   </svg>
+   <p class="center" style="font-weight:900">آموزگار سارا مرادنژاد</p>
+  </div>
+  <div class="btnrow no-print">
+   <button class="bigbtn gold" id="pdfBtn">دانلود کارنامه PDF</button>
+   <button class="bigbtn blue" id="printBtn">چاپ کارنامه</button>
+   <button class="bigbtn green" data-goto="screen-map">نقشهٔ بازی</button>
+  </div>
+  <p class="hint center no-print" id="pdfHint"></p>
+ </section>
+</div>
+<script>
+"use strict";
+function $(id){return document.getElementById(id)}
+function fa(n){return String(n).replace(/[0-9]/g,function(d){return "۰۱۲۳۴۵۶۷۸۹"[d]})}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+
+/* ---------- data: 4 games x 5 questions ---------- */
+var GAMES=[
+{title:"ابرهای واژه",cls:"g1c",optCls:"cloud",freq:660,desc:"هم‌معنی همهٔ واژه‌های جدید درس! هر بار ۵ سؤال تازه و رندوم می‌آید؛ هواپیما را میان ابرها پرواز بده!",
+ qs:[
+  {q:"معنی واژهٔ <span class='bigword'>«خوش‌نما»</span> چیست؟",opts:["مردان بزرگ","زیبا و آراسته","دعوا","مرتب"],a:1,ex:"خوش‌نما یعنی زیبا و آراسته؛ مثل باغچه‌ای با گل‌های رنگارنگ."},
+  {q:"معنی واژهٔ <span class='bigword'>«معاصر»</span> چیست؟",opts:["زل زدن","مطلب","هم‌زمان و هم‌دوره","حتماً"],a:2,ex:"معاصر یعنی هم‌زمان و هم‌دوره؛ هم‌خانواده‌اش «عصر» است."},
+  {q:"معنی واژهٔ <span class='bigword'>«فناوری»</span> چیست؟",opts:["بهره از دانش جدید در کارهای صنعتی و کشاورزی و پزشکی","قسمتی از کتاب","نوع آهنگ","اگر خدا بخواهد"],a:0,ex:"فناوری یعنی بهره از دانش جدید در کارهای صنعتی و کشاورزی و پزشکی."},
+  {q:"معنی واژهٔ <span class='bigword'>«دلاوران»</span> چیست؟",opts:["جذب کرد","حرکت کردیم","زحمت نمی‌دهم","جنگجویان و دلیران"],a:3,ex:"دلاوران یعنی جنگجویان و دلیران؛ قهرمان‌های شجاع داستان‌ها!"},
+  {q:"معنی <span class='bigword'>«محو شدن»</span> چیست؟",opts:["سپردم","با تمام وجود تماشا کردن","گذشته و آینده","مرتب شده بود"],a:1,ex:"محو شدن یعنی با تمام وجود تماشا کردن."}
+ ]},
+{title:"پل مخالف و هم‌خانواده",cls:"g2c",optCls:"plank",freq:523,desc:"همهٔ مخالف‌ها و هم‌خانواده‌های درس! هر بار ۵ سؤال تازه و رندوم می‌آید؛ تختهٔ درست را انتخاب کن تا پل کامل شود!",
+ qs:[
+  {q:"مخالف واژهٔ <span class='bigword'>«منظم»</span> کدام است؟",opts:["مرتب","ناظم","نامنظم","نظم"],a:2,ex:"منظم ≠ نامنظم. «ناظم» و «نظم» هم‌خانوادهٔ منظم‌اند، نه مخالفش."},
+  {q:"هم‌خانواده‌های واژهٔ <span class='bigword'>«گفت»</span> کدام‌اند؟",opts:["گفتار، گفتگو","صابر، صبور","خاص، خصوص","مجموع، جمیع"],a:0,ex:"گفت با گفتار و گفتگو هم‌خانواده است."},
+  {q:"مخالف واژهٔ <span class='bigword'>«برخاست»</span> کدام است؟",opts:["ایستاد","حرکت کرد","جلو","نشست"],a:3,ex:"برخاست ≠ نشست."},
+  {q:"هم‌خانواده‌های واژهٔ <span class='bigword'>«صبر»</span> کدام‌اند؟",opts:["الطاف، لطیف","صابر، صبور","ناظم، نظم","عصر"],a:1,ex:"صبر با صابر و صبور هم‌خانواده است."},
+  {q:"مخالف واژهٔ <span class='bigword'>«خوش‌اخلاق»</span> کدام است؟",opts:["مناسب","بیشتر","بداخلاق","کوتاه‌تر"],a:2,ex:"خوش‌اخلاق ≠ بداخلاق."}
+ ]},
+{title:"قطار واژه‌سازی و جمله",cls:"g3c",optCls:"wagon",freq:440,desc:"واگن درست را به قطار وصل کن؛ واژه بساز و جمله‌ها را کوتاه و بلند کن!",
+ qs:[
+  {q:"از ترکیب <span class='bigword'>«خوش + نما»</span> چه واژه‌ای ساخته می‌شود؟",opts:["نام‌آور","خوش‌نما","پرامید","کتاب‌فروش"],a:1,ex:"خوش + نما = خوش‌نما؛ یعنی زیبا و آراسته."},
+  {q:"معنی واژهٔ <span class='bigword'>«سپاس‌گزار»</span> چیست؟",opts:["کسی که کتاب می‌فروشد","بدرود","کسی که سپاس می‌گوید","آرزو و امید فراوان"],a:2,ex:"سپاس + گزار = سپاس‌گزار؛ کسی که سپاس می‌گوید."},
+  {q:"کدام جمله، <span class='bigword'>جملهٔ کوتاه</span> است؟",opts:["سام جوان زورمند با قامتی بلند و مویی سپید، اسب سپیدش را به میدان آورد.","پرندهٔ زیبا از روی شاخهٔ بلند درخت پرواز کرد.","باران پاییزی، آرام و پیوسته بارید.","حیاط قصر پر از گل بود."],a:3,ex:"«حیاط قصر پر از گل بود.» پیام اصلی را با واژه‌های کم می‌گوید؛ پس جملهٔ کوتاه است."},
+  {q:"گسترش‌یافتهٔ جملهٔ <span class='bigword'>«باران بارید.»</span> کدام است؟",opts:["دخترک به باغ رفت.","پرنده پرواز کرد.","باران پاییزی، آرام و پیوسته بارید.","حیاط قصر پر از گل بود."],a:2,ex:"با افزودن «پاییزی» و «آرام و پیوسته» جمله گسترش یافت و اطلاعات بیشتری داد."},
+  {q:"کوتاه‌شدهٔ جملهٔ <span class='bigword'>«دخترک مهربان با شوق فراوان به باغ سرسبز رفت.»</span> کدام است؟",opts:["دخترک به باغ رفت.","با شوق فراوان رفت.","به باغ سرسبز رفت.","دخترک مهربان با شوق رفت."],a:0,ex:"پیام اصلی جمله «دخترک به باغ رفت.» است."}
+ ]},
+{title:"پرواز روباه",cls:"g4c",optCls:"ticket",freq:784,desc:"گوش کن و بگو: با روباه، کلاغ و دارکوب از سمرقند به بخارا پرواز کن!",
+ qs:[
+  {q:"شخصیت‌های داستان <span class='bigword'>«پرواز روباه»</span> چه کسانی‌اند؟",opts:["روباه، مرغ و خروس","روباه، کلاغ و دارکوب","کلاغ، کبوتر و باز","مهماندار، سام و پرنده"],a:1,ex:"سه دوست داستان روباه، کلاغ و دارکوب بودند."},
+  {q:"مسیر سفر آن‌ها از کجا به کجا بود؟",opts:["از باغ به قصر","از مدرسه به خانه","از بخارا به سمرقند","از سمرقند به بخارا"],a:3,ex:"مسیر سفر از سمرقند به بخارا بود؛ در زمان‌های خیلی خیلی قدیم، پیش از اختراع اتوبوس!"},
+  {q:"چرا مهماندار، روباه را از هواپیما اخراج کرد؟",opts:["چون پرنده بود","چون ساکت نشسته بود","چون با شوخی‌های بی‌جا او را ناراحت کرده بود","چون خوابش برده بود"],a:2,ex:"روباه با شوخی‌های بی‌جا مهماندار را ناراحت کرد؛ مثل «با دم شیر بازی کردن»!"},
+  {q:"چرا مهماندار، کلاغ و دارکوب را بیرون نینداخت؟",opts:["چون خودشان پرنده بودند و در قانون هواپیمایی‌ها احترام پرنده‌ها بسیار واجب است","چون خواب بودند","چون شوخی می‌کردند","چون روباه دوستشان بود"],a:0,ex:"کلاغ و دارکوب خودشان پرنده بودند و احترام پرنده‌ها در قانون هواپیمایی‌ها بسیار واجب است."},
+  {q:"روباه پس از اخراج از هواپیما، کجا افتاد؟",opts:["روی شاخهٔ درخت","روی سقف یک مرغ‌دانی","توی رودخانه","روی حیاط قصر"],a:1,ex:"روباه روی سقف یک مرغ‌دانی افتاد و شکمی از عزا درآورد!"}
+ ]}
+];
+var MAP_ART=[
+ '<svg class="art" viewBox="0 0 200 200"><rect width="200" height="200" rx="24" fill="url(#gSky)"/><circle cx="164" cy="36" r="20" fill="#ffca28" stroke="#ff8f00" stroke-width="3"/><g fill="#fff"><ellipse cx="52" cy="52" rx="38" ry="15"/><ellipse cx="150" cy="120" rx="42" ry="16"/></g><use href="#svg-plane" x="34" y="58" width="140" height="82"/><use href="#svg-book" x="52" y="128" width="96" height="66"/></svg>',
+ '<svg class="art" viewBox="0 0 200 200"><rect width="200" height="200" rx="24" fill="#e0f2f1"/><path d="M0 128 Q50 112 100 128 Q150 144 200 128 L200 200 L0 200Z" fill="#4fc3f7"/><path d="M0 150 Q50 136 100 150 Q150 164 200 150" fill="none" stroke="#e1f5fe" stroke-width="6"/><path d="M0 112 L200 112" stroke="#8d6e63" stroke-width="12"/><g fill="#a1887f" stroke="#5d4037" stroke-width="3"><rect x="14" y="100" width="30" height="16" rx="4"/><rect x="52" y="100" width="30" height="16" rx="4"/><rect x="90" y="100" width="30" height="16" rx="4"/><rect x="128" y="100" width="30" height="16" rx="4"/></g><use href="#svg-pash" x="66" y="8" width="86" height="86"/><circle cx="30" cy="66" r="24" fill="#66bb6a"/><rect x="26" y="80" width="8" height="30" fill="#8d6e63"/><circle cx="172" cy="60" r="20" fill="#43a047"/><rect x="168" y="72" width="8" height="34" fill="#8d6e63"/></svg>',
+ '<svg class="art" viewBox="0 0 200 200"><rect width="200" height="200" rx="24" fill="#fff3e0"/><circle cx="170" cy="34" r="19" fill="#ffca28" stroke="#ff8f00" stroke-width="3"/><path d="M0 156 L200 156 M0 170 L200 170" stroke="#78909c" stroke-width="5"/><g stroke="#8d6e63" stroke-width="6"><path d="M16 148 L16 178"/><path d="M52 148 L52 178"/><path d="M88 148 L88 178"/><path d="M124 148 L124 178"/><path d="M160 148 L160 178"/></g><rect x="8" y="92" width="66" height="52" rx="12" fill="#e84393" stroke="#ad1457" stroke-width="4"/><rect x="18" y="102" width="24" height="22" rx="5" fill="#b3e5fc"/><rect x="48" y="70" width="16" height="24" rx="4" fill="#7c4dff"/><circle cx="26" cy="150" r="11" fill="#37474f"/><circle cx="60" cy="150" r="11" fill="#37474f"/><rect x="82" y="98" width="52" height="46" rx="10" fill="#29b6f6" stroke="#0277bd" stroke-width="4"/><rect x="92" y="106" width="32" height="18" rx="4" fill="#e1f5fe"/><circle cx="96" cy="150" r="10" fill="#37474f"/><circle cx="122" cy="150" r="10" fill="#37474f"/><rect x="142" y="98" width="52" height="46" rx="10" fill="#66bb6a" stroke="#2e7d32" stroke-width="4"/><rect x="152" y="106" width="32" height="18" rx="4" fill="#e8f5e9"/><circle cx="156" cy="150" r="10" fill="#37474f"/><circle cx="182" cy="150" r="10" fill="#37474f"/><use href="#svg-pash" x="14" y="6" width="62" height="62"/></svg>',
+ '<svg class="art" viewBox="0 0 200 200"><rect width="200" height="200" rx="24" fill="url(#gSky)"/><g fill="#fff"><ellipse cx="46" cy="40" rx="34" ry="13"/><ellipse cx="158" cy="66" rx="36" ry="14"/></g><use href="#svg-plane" x="52" y="18" width="140" height="82"/><use href="#svg-fox" x="58" y="92" width="92" height="92"/><use href="#svg-crow" x="6" y="104" width="66" height="66"/><use href="#svg-woodpecker" x="132" y="104" width="66" height="66"/></svg>'
+];
+
+/* ---------- state ---------- */
+var store={name:"",gender:"girl",sound:true,best:[null,null,null,null]};
+try{var saved=JSON.parse(localStorage.getItem("farsi9")||"null");if(saved)store=Object.assign(store,saved)}catch(e){}
+function save(){try{localStorage.setItem("farsi9",JSON.stringify(store))}catch(e){}}
+function starsFor(s){return s>=5?3:s>=4?2:s>=3?1:0}
+function coinsFor(s){return s*10}
+
+/* ---------- sound ---------- */
+var AC=null;
+function tone(f,t,d,type){if(!store.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain();o.type=type||"sine";o.frequency.value=f;g.gain.setValueAtTime(.16,AC.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+t+d);o.connect(g);g.connect(AC.destination);o.start(AC.currentTime+t);o.stop(AC.currentTime+t+d+.02)}catch(e){}}
+var SFX={
+ click:function(){tone(700,0,.09,"triangle")},
+ good:function(base){tone(base,0,.14,"triangle");tone(base*1.25,.1,.14,"triangle");tone(base*1.5,.2,.22,"triangle")},
+ bad:function(){tone(220,0,.18,"sine");tone(196,.14,.24,"sine")},
+ win:function(){[523,659,784,1046].forEach(function(f,i){tone(f,i*.13,.26,"triangle")})}
+};
+function updateSoundBtn(){$("soundBtn").textContent=store.sound?"♪":"✕";$("soundBtn").style.opacity=store.sound?"1":".65"}
+$("soundBtn").addEventListener("click",function(){store.sound=!store.sound;save();updateSoundBtn();SFX.click()});
+
+/* ---------- navigation ---------- */
+function showScreen(id){
+ document.querySelectorAll(".screen").forEach(function(s){s.classList.toggle("active",s.id===id)});
+ if(id==="screen-map")refreshMap();
+ if(id==="screen-report")renderReport();
+ window.scrollTo(0,0);
+}
+document.querySelectorAll("[data-goto]").forEach(function(b){
+ b.addEventListener("click",function(){SFX.click();showScreen(b.getAttribute("data-goto"))});
+});
+document.querySelectorAll("[data-play]").forEach(function(b){
+ b.addEventListener("click",function(){startGame(+b.getAttribute("data-play"))});
+});
+document.querySelectorAll("#lessonTabs .tab").forEach(function(t){
+ t.addEventListener("click",function(){
+  SFX.click();
+  document.querySelectorAll("#lessonTabs .tab").forEach(function(x){x.classList.toggle("sel",x===t)});
+  var i=+t.getAttribute("data-tab");
+  document.querySelectorAll(".lesson-panel").forEach(function(p,j){p.classList.toggle("active",i===j)});
+ });
+});
+
+/* ---------- entry ---------- */
+function setGender(g){store.gender=g;$("genderGirl").classList.toggle("sel",g==="girl");$("genderBoy").classList.toggle("sel",g==="boy")}
+$("genderGirl").addEventListener("click",function(){setGender("girl");SFX.click()});
+$("genderBoy").addEventListener("click",function(){setGender("boy");SFX.click()});
+function ensureName(){
+ var n=$("nameInput").value.trim();
+ if(!n){$("entryHint").textContent="قهرمان، اول نامت را بنویس تا کارنامه‌ات با نام خودت آماده شود!";$("nameInput").focus();SFX.bad();return false}
+ store.name=n;save();return true;
+}
+$("startBtn").addEventListener("click",function(){if(ensureName()){SFX.good(660);showScreen("screen-map")}});
+
+/* ---------- map ---------- */
+function refreshTotals(){
+ var st=0,cn=0;
+ store.best.forEach(function(b){if(b!==null){st+=starsFor(b);cn+=coinsFor(b)}});
+ $("totStars").textContent=fa(st);$("totCoins").textContent=fa(cn);
+}
+function refreshMap(){
+ refreshTotals();
+ $("mapTitle").textContent="نقشهٔ بازی"+(store.name?" ـ قهرمان "+store.name:"");
+ var html="";
+ GAMES.forEach(function(g,i){
+  var b=store.best[i];
+  html+='<button class="game-card '+g.cls+'" data-game="'+i+'">'+MAP_ART[i]+
+   '<span><h3>'+fa(i+1)+'. '+g.title+'</h3><p>'+g.desc+'</p><span class="meta">'+
+   '<span>۵ سؤال</span>'+
+   (b===null?'<span>هنوز بازی نشده</span>':'<span>بهترین نمره: '+fa(b)+' از ۵</span><span>★ '+fa(starsFor(b))+'</span><span>سکه: '+fa(coinsFor(b))+'</span>')+
+   '</span></span></button>';
+ });
+ $("mapGrid").innerHTML=html;
+ document.querySelectorAll("[data-game]").forEach(function(b){
+  b.addEventListener("click",function(){startGame(+b.getAttribute("data-game"))});
+ });
+}
+
+/* ---------- scenes ---------- */
+function cloud(x,y,s,op){return '<g fill="#fff" opacity="'+op+'" transform="translate('+x+' '+y+') scale('+s+')"><ellipse cx="0" cy="0" rx="46" ry="17"/><ellipse cx="-24" cy="6" rx="30" ry="13"/><ellipse cx="26" cy="6" rx="32" ry="14"/></g>'}
+function sceneSVG(gi,correct,answered){
+ var i;
+ if(gi===0){
+  var px=26+correct*118;
+  var stars="";
+  for(i=0;i<correct;i++)stars+='<use href="#svg-star" x="'+(70+i*150)+'" y="118" width="42" height="42"/>';
+  return '<svg viewBox="0 0 760 210" preserveAspectRatio="xMidYMid meet" role="img" aria-label="هواپیما میان ابرهای واژه">'+
+   '<rect width="760" height="210" fill="url(#gSky)"/><circle cx="692" cy="42" r="30" fill="#ffca28" stroke="#ff8f00" stroke-width="4"/>'+
+   cloud(110,44,1,.95)+cloud(330,30,.8,.85)+cloud(560,52,.9,.9)+cloud(210,150,.75,.8)+cloud(640,150,.8,.85)+
+   '<path d="M0 196 Q190 158 380 188 Q570 216 760 180 L760 210 L0 210Z" fill="#a5d6a7"/>'+
+   '<path d="M40 128 Q380 66 720 118" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round"/>'+stars+
+   '<use href="#svg-plane" x="'+px+'" y="58" width="190" height="110"/>'+
+   '<use href="#svg-pash" x="16" y="118" width="82" height="82"/>'+
+   '<text x="380" y="204" text-anchor="middle" font-size="19" font-weight="bold" fill="#2e7d32">ابر درست را پیدا کن تا هواپیما پرواز کند قهرمان!</text></svg>';
+ }
+ if(gi===1){
+  var planks="";
+  for(i=0;i<5;i++){
+   var x=178+i*82;
+   planks+= i<correct
+    ? '<g><rect x="'+x+'" y="104" width="76" height="24" rx="7" fill="#a1887f" stroke="#5d4037" stroke-width="4"/><path d="M'+(x+12)+' 116 L'+(x+64)+' 116" stroke="#6d4c41" stroke-width="4" stroke-linecap="round"/><use href="#svg-star" x="'+(x+24)+'" y="66" width="30" height="30"/></g>'
+    : '<rect x="'+x+'" y="104" width="76" height="24" rx="7" fill="rgba(255,255,255,.35)" stroke="#fff" stroke-width="3" stroke-dasharray="8 7"/>';
+  }
+  var pashX=66+correct*82;
+  return '<svg viewBox="0 0 760 210" preserveAspectRatio="xMidYMid meet" role="img" aria-label="پل چوبی روی رودخانه">'+
+   '<rect width="760" height="210" fill="#e0f2f1"/><circle cx="62" cy="38" r="26" fill="#ffca28" stroke="#ff8f00" stroke-width="4"/>'+cloud(600,36,.8,.9)+
+   '<path d="M0 132 Q190 112 380 132 Q570 152 760 132 L760 210 L0 210Z" fill="#4fc3f7"/>'+
+   '<path d="M0 162 Q190 144 380 162 Q570 180 760 162 M0 190 Q190 174 380 190 Q570 204 760 190" fill="none" stroke="#e1f5fe" stroke-width="6"/>'+
+   '<path d="M0 210 L0 96 Q90 78 176 104 L176 210Z" fill="#81c784"/><path d="M760 210 L760 92 Q668 76 586 104 L586 210Z" fill="#66bb6a"/>'+
+   '<circle cx="52" cy="66" r="34" fill="#43a047"/><rect x="47" y="88" width="10" height="36" fill="#8d6e63"/>'+
+   '<circle cx="706" cy="60" r="30" fill="#2e7d32"/><rect x="701" y="80" width="10" height="38" fill="#8d6e63"/>'+
+   '<path d="M168 128 L596 128" stroke="#5d4037" stroke-width="7"/>'+planks+
+   '<use href="#svg-pash" x="'+pashX+'" y="30" width="80" height="80"/>'+
+   '<text x="380" y="204" text-anchor="middle" font-size="19" font-weight="bold" fill="#01579b">هر پاسخ درست، یک تخته به پل اضافه می‌کند!</text></svg>';
+ }
+ if(gi===2){
+  var wagons="",cols=["#29b6f6","#66bb6a","#ab47bc","#ff5d8f","#26a69a"];
+  for(i=0;i<correct;i++){
+   var wx=252+i*96;
+   wagons+='<g><rect x="'+wx+'" y="92" width="88" height="62" rx="14" fill="'+cols[i]+'" stroke="#4a235a" stroke-width="3"/><rect x="'+(wx+14)+'" y="104" width="60" height="24" rx="6" fill="#e1f5fe"/><use href="#svg-star" x="'+(wx+30)+'" y="128" width="28" height="28"/><circle cx="'+(wx+22)+'" cy="162" r="13" fill="#37474f"/><circle cx="'+(wx+66)+'" cy="162" r="13" fill="#37474f"/></g>';
+  }
+  return '<svg viewBox="0 0 760 210" preserveAspectRatio="xMidYMid meet" role="img" aria-label="قطار واژه‌سازی">'+
+   '<rect width="760" height="210" fill="#fff3e0"/><circle cx="700" cy="38" r="27" fill="#ffca28" stroke="#ff8f00" stroke-width="4"/>'+cloud(150,36,.8,.9)+
+   '<path d="M0 150 Q160 96 330 138 Q520 184 760 120 L760 210 L0 210Z" fill="#a5d6a7"/>'+
+   '<path d="M0 168 L760 168 M0 184 L760 184" stroke="#78909c" stroke-width="6"/>'+
+   '<g stroke="#8d6e63" stroke-width="7">'+[30,90,150,210,270,330,390,450,510,570,630,690].map(function(x){return '<path d="M'+x+' 160 L'+x+' 192"/>'}).join("")+'</g>'+
+   '<g><rect x="66" y="82" width="150" height="74" rx="18" fill="#e84393" stroke="#ad1457" stroke-width="4"/><rect x="84" y="96" width="52" height="36" rx="8" fill="#b3e5fc"/><rect x="160" y="52" width="30" height="36" rx="7" fill="#7c4dff"/><ellipse cx="175" cy="42" rx="20" ry="12" fill="#fff" opacity=".9"/><ellipse cx="196" cy="30" rx="26" ry="14" fill="#fff" opacity=".8"/><circle cx="100" cy="164" r="17" fill="#37474f"/><circle cx="172" cy="164" r="17" fill="#37474f"/><use href="#svg-pash" x="128" y="88" width="58" height="58"/></g>'+
+   wagons+
+   '<text x="620" y="204" text-anchor="middle" font-size="19" font-weight="bold" fill="#6a1b9a">واگن درست را به قطار وصل کن قهرمان!</text></svg>';
+ }
+ var routeX=120+correct*112;
+ var done=correct>=5;
+ return '<svg viewBox="0 0 760 210" preserveAspectRatio="xMidYMid meet" role="img" aria-label="مسیر پرواز از سمرقند به بخارا">'+
+  '<rect width="760" height="210" fill="url(#gSky)"/><circle cx="52" cy="36" r="24" fill="#ffca28" stroke="#ff8f00" stroke-width="4"/>'+
+  cloud(300,34,.8,.9)+cloud(560,28,.7,.85)+
+  '<path d="M86 150 Q380 44 674 142" fill="none" stroke="#7c4dff" stroke-width="6" stroke-dasharray="14 12" stroke-linecap="round"/>'+
+  '<g><rect x="24" y="140" width="116" height="44" rx="14" fill="#fff" stroke="#7c4dff" stroke-width="4"/><text x="82" y="169" text-anchor="middle" font-size="22" font-weight="bold" fill="#4527a0">سمرقند</text></g>'+
+  '<g><rect x="620" y="132" width="116" height="44" rx="14" fill="#fff8e1" stroke="#ff8f00" stroke-width="4"/><text x="678" y="161" text-anchor="middle" font-size="22" font-weight="bold" fill="#e65100">بخارا</text></g>'+
+  '<use href="#svg-plane" x="'+(routeX-60)+'" y="'+(66-correct*4)+'" width="168" height="98"/>'+
+  '<use href="#svg-fox" x="196" y="122" width="80" height="80"/>'+
+  '<use href="#svg-crow" x="282" y="132" width="70" height="70"/>'+
+  '<use href="#svg-woodpecker" x="356" y="132" width="70" height="70"/>'+
+  '<use href="#svg-stewardess" x="452" y="104" width="72" height="84"/>'+
+  (done?'<g><path d="M596 210 L622 168 L692 168 L716 210Z" fill="#ffcc80" stroke="#e65100" stroke-width="4"/><path d="M588 172 L656 132 L724 172Z" fill="#8d6e63" stroke="#5d4037" stroke-width="4"/><use href="#svg-fox" x="622" y="92" width="66" height="66"/></g>':'')+
+  '<text x="380" y="204" text-anchor="middle" font-size="19" font-weight="bold" fill="#4527a0">هر پاسخ درست، هواپیما را به بخارا نزدیک‌تر می‌کند!</text></svg>';
+}
+
+
+/* ---------- question banks: هم‌معنی / مخالف / هم‌خانواده (کلی و رندوم) ---------- */
+function shuffleArr(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function sampleArr(a,n){return shuffleArr(a).slice(0,n)}
+function makeOpts(correct,distractors){
+ var opts=shuffleArr([correct].concat(distractors));
+ return {opts:opts,a:opts.indexOf(correct)};
+}
+var VOCAB=[
+ ["موضوع","مطلب"],["خوش‌نما","زیبا و آراسته"],["خیره","زل زدن"],["محو شدن","با تمام وجود تماشا کردن"],
+ ["بزرگ‌مردان","مردان بزرگ"],["دیروز و امروز","گذشته و آینده"],["جلب کرد","جذب کرد"],["معاصر","هم‌زمان و هم‌دوره"],
+ ["هسته‌ای","مربوط به انرژی هسته‌ای"],["لحن","نوع آهنگ"],["نگاهم دوخته شد","کنایه از زل زدن"],["تحویل دادم","سپردم"],
+ ["روانه شدیم","حرکت کردیم"],["منظم","مرتب"],["چیده شده بود","مرتب شده بود"],["مزاحم نمی‌شوم","زحمت نمی‌دهم"],
+ ["متوجه کرد","توجهش را جلب کرد"],["دلاوران","جنگجویان و دلیران"],["کشمکش","دعوا"],["فصل کتاب","قسمتی از کتاب"],
+ ["فناوری","بهره از دانش جدید در کارهای صنعتی و کشاورزی و پزشکی"],["جالب","جذاب و شایسته"],
+ ["تعریف","بازگو کردن، معنی کردن"],["ناگزیر","حتماً"],["ان‌شاءالله","اگر خدا بخواهد"]
+];
+var CONFUSE=[["منظم","چیده شده بود"],["خیره","نگاهم دوخته شد"],["جلب کرد","متوجه کرد"],["موضوع","فصل کتاب"]];
+function confusedWith(w){var out=[];CONFUSE.forEach(function(g){if(g.indexOf(w)>-1)out=out.concat(g)});return out}
+function makeMeaningQs(){
+ return sampleArr(VOCAB,5).map(function(pair){
+  var w=pair[0],m=pair[1],bad=confusedWith(w);
+  var pool=VOCAB.filter(function(x){return x[0]!==w&&bad.indexOf(x[0])<0});
+  if(Math.random()<0.35){
+   var o1=makeOpts(w,sampleArr(pool,3).map(function(x){return x[0]}));
+   return {q:"کدام واژه به معنی <span class='bigword'>«"+m+"»</span> است؟",opts:o1.opts,a:o1.a,
+           ex:"«"+w+"» یعنی "+m+"."};
+  }
+  var o2=makeOpts(m,sampleArr(pool,3).map(function(x){return x[1]}));
+  return {q:"هم‌معنی واژهٔ <span class='bigword'>«"+w+"»</span> کدام است؟",opts:o2.opts,a:o2.a,
+          ex:"«"+w+"» یعنی "+m+"."};
+ });
+}
+var OPPOSITES=[
+ ["بلندتر","کوتاه‌تر"],["ایستاد","حرکت کرد"],["مناسب","نامناسب"],["گذشته","حال"],["بیشتر","کمتر"],
+ ["پشت","جلو، روی"],["امروز","دیروز"],["خوش‌اخلاق","بداخلاق"],["منظم","نامنظم"],["برخاست","نشست"]
+];
+var FAMILIES=[
+ ["گفت","گفتار، گفتگو"],["معاصر","عصر"],["جمع","مجموع، جمیع"],["منظم","ناظم، نظم"],
+ ["مخصوص","خاص، خصوص"],["لطف","الطاف، لطیف"],["صبر","صابر، صبور"]
+];
+function makeOppFamQs(){
+ var nOpp=Math.random()<0.5?3:2; /* هر بار ترکیب مخالف و هم‌خانواده هم رندوم است */
+ var qs=[];
+ sampleArr(OPPOSITES,nOpp).forEach(function(pair){
+  var pool=OPPOSITES.filter(function(x){return x[0]!==pair[0]&&x[1]!==pair[0]});
+  var o=makeOpts(pair[1],sampleArr(pool,3).map(function(x){return x[1]}));
+  qs.push({q:"مخالف واژهٔ <span class='bigword'>«"+pair[0]+"»</span> کدام است؟",opts:o.opts,a:o.a,
+           ex:pair[0]+" ≠ "+pair[1]+"."});
+ });
+ sampleArr(FAMILIES,5-nOpp).forEach(function(pair){
+  var pool=FAMILIES.filter(function(x){return x[0]!==pair[0]});
+  var o=makeOpts(pair[1],sampleArr(pool,3).map(function(x){return x[1]}));
+  qs.push({q:"هم‌خانواده‌های واژهٔ <span class='bigword'>«"+pair[0]+"»</span> کدام‌اند؟",opts:o.opts,a:o.a,
+           ex:"«"+pair[0]+"» با «"+pair[1]+"» هم‌خانواده است."});
+ });
+ return shuffleArr(qs);
+}
+
+/* ---------- game engine ---------- */
+var cur={g:0,i:0,correct:0,answered:false,qs:[]};
+var CHEERS=["آفرین قهرمان!","درست گفتی قهرمان فارسی!","آفرین، همین‌طور ادامه بده!","چه قهرمان باهوشی!","درست است، ستاره مال توست!"];
+function startGame(gi){
+ if(!store.name){var n=$("nameInput").value.trim();if(n){store.name=n;save()}}
+ cur={g:gi,i:0,correct:0,answered:false,qs:gi===0?makeMeaningQs():gi===1?makeOppFamQs():GAMES[gi].qs};
+ $("gameTitle").textContent=GAMES[gi].title;
+ $("endBox").style.display="none";$("playArea").style.display="block";
+ SFX.click();showScreen("screen-game");renderQ();
+}
+function renderQ(){
+ var g=GAMES[cur.g],q=cur.qs[cur.i];
+ cur.answered=false;
+ $("hudQ").textContent="سؤال "+fa(cur.i+1)+" از ۵";
+ $("hudStars").textContent=fa(starsFor(cur.correct));
+ $("hudCoins").textContent=fa(coinsFor(cur.correct));
+ $("hudScore").textContent="امتیاز: "+fa(cur.correct);
+ $("progBar").style.width=(cur.i/5*100)+"%";
+ $("scene").innerHTML=sceneSVG(cur.g,cur.correct,cur.i);
+ $("qtext").innerHTML=q.q;
+ var opts=$("opts");opts.className="opts "+g.optCls;opts.innerHTML="";
+ q.opts.forEach(function(o,idx){
+  var b=document.createElement("button");
+  b.className="opt";b.type="button";
+  b.innerHTML='<span class="mark"></span>'+esc(o);
+  b.addEventListener("click",function(){answer(idx,b)});
+  opts.appendChild(b);
+ });
+ var fb=$("feedback");fb.className="feedback";fb.textContent="";
+ $("nextRow").className="nextrow";
+ $("nextBtn").textContent=cur.i===4?"دیدن نتیجهٔ بازی":"سؤال بعدی";
+}
+function answer(idx,btn){
+ if(cur.answered)return;cur.answered=true;
+ var g=GAMES[cur.g],q=cur.qs[cur.i],ok=idx===q.a;
+ var buttons=$("opts").querySelectorAll(".opt");
+ buttons.forEach(function(b,j){
+  b.disabled=true;
+  if(j===q.a){b.classList.add("right");b.querySelector(".mark").textContent="✓"}
+  if(j===idx&&!ok){b.classList.add("wrong");b.querySelector(".mark").textContent="✕"}
+ });
+ if(ok){
+  cur.correct++;
+  SFX.good(g.freq);
+  var burst=document.createElement("span");burst.className="burst";
+  burst.innerHTML='<svg width="64" height="64"><use href="#svg-star"/></svg>';
+  burst.style.left="44%";burst.style.top="-18px";
+  $("qcard").appendChild(burst);setTimeout(function(){burst.remove()},950);
+ }else SFX.bad();
+ $("scene").innerHTML=sceneSVG(cur.g,cur.correct,cur.i+1);
+ $("hudStars").textContent=fa(starsFor(cur.correct));
+ $("hudCoins").textContent=fa(coinsFor(cur.correct));
+ $("hudScore").textContent="امتیاز: "+fa(cur.correct);
+ $("progBar").style.width=((cur.i+1)/5*100)+"%";
+ var fb=$("feedback");
+ fb.className="feedback "+(ok?"ok":"no");
+ fb.innerHTML=(ok?"<b>"+CHEERS[cur.i]+"</b> ":"<b>قهرمان، این بار نشد؛ پاسخ درست را ببین و با قدرت ادامه بده!</b> ")+esc(q.ex);
+ $("nextRow").className="nextrow show";
+}
+$("nextBtn").addEventListener("click",function(){
+ SFX.click();
+ if(cur.i<4){cur.i++;renderQ()}
+ else finishGame();
+});
+function finishGame(){
+ var g=GAMES[cur.g],score=cur.correct;
+ if(store.best[cur.g]===null||score>store.best[cur.g])store.best[cur.g]=score;
+ save();refreshTotals();SFX.win();
+ $("playArea").style.display="none";
+ var st=starsFor(score),stars="";
+ for(var i=0;i<3;i++)stars+='<svg class="'+(i<st?"":"off")+'"><use href="#svg-star"/></svg>';
+ var msg=score===5?"قهرمان فارسی، هر ۵ سؤال را درست گفتی!":
+         score>=3?"آفرین قهرمان! بازی را با قدرت تمام کردی.":
+         "قهرمان، بازی را تمام کردی؛ یک بار دیگر بازی کن تا ستاره‌های بیشتری بگیری!";
+ var endArt=cur.g===3
+  ? '<svg class="art" viewBox="0 0 420 230"><rect width="420" height="230" rx="26" fill="url(#gSky)"/><path d="M60 230 L96 168 L324 168 L360 230Z" fill="#ffcc80" stroke="#e65100" stroke-width="4"/><path d="M44 174 L210 104 L376 174Z" fill="#8d6e63" stroke="#5d4037" stroke-width="5"/><use href="#svg-fox" x="158" y="36" width="104" height="104"/><use href="#svg-crow" x="52" y="120" width="76" height="76"/><use href="#svg-woodpecker" x="292" y="120" width="76" height="76"/><g fill="#fff"><ellipse cx="86" cy="190" rx="26" ry="20"/><ellipse cx="334" cy="190" rx="26" ry="20"/></g></svg>'
+  : '<svg class="art" viewBox="0 0 420 230"><rect width="420" height="230" rx="26" fill="url(#gSky)"/><circle cx="368" cy="40" r="26" fill="#ffca28" stroke="#ff8f00" stroke-width="4"/><path d="M0 196 Q210 156 420 192 L420 230 L0 230Z" fill="#81c784"/><use href="#svg-pash" x="146" y="52" width="128" height="128"/><use href="#svg-book" x="30" y="116" width="116" height="92"/><use href="#svg-star" x="300" y="96" width="72" height="72"/></svg>';
+ $("endBox").innerHTML=endArt+
+  '<h2>'+g.title+' تمام شد!</h2><p class="lead">'+msg+'</p>'+
+  '<div class="stars">'+stars+'</div>'+
+  '<p class="lead">نمرهٔ تو: <b>'+fa(score)+' از ۵</b> &nbsp;|&nbsp; سکه: <b>'+fa(coinsFor(score))+'</b></p>'+
+  '<div class="btnrow">'+
+  '<button class="bigbtn" id="againBtn">بازی دوباره</button>'+
+  '<button class="bigbtn green" id="endMapBtn">نقشهٔ بازی</button>'+
+  '<button class="bigbtn gold" id="endReportBtn">کارنامه</button></div>';
+ $("endBox").style.display="block";
+ $("againBtn").addEventListener("click",function(){startGame(cur.g)});
+ $("endMapBtn").addEventListener("click",function(){SFX.click();showScreen("screen-map")});
+ $("endReportBtn").addEventListener("click",function(){SFX.click();showScreen("screen-report")});
+ window.scrollTo(0,0);
+}
+
+/* ---------- report ---------- */
+function persianDateTime(){
+ var d=new Date(),date,time;
+ try{
+  date=new Intl.DateTimeFormat("fa-IR",{year:"numeric",month:"long",day:"numeric"}).format(d);
+  time=new Intl.DateTimeFormat("fa-IR",{hour:"2-digit",minute:"2-digit"}).format(d);
+ }catch(e){date=d.toLocaleDateString();time=d.toLocaleTimeString()}
+ return{date:date,time:time};
+}
+function reportData(){
+ var rows=[],tot=0,done=0,stars=0,coins=0;
+ GAMES.forEach(function(g,i){
+  var b=store.best[i];
+  if(b!==null){done++;tot+=b;stars+=starsFor(b);coins+=coinsFor(b)}
+  rows.push({game:g.title,score:b,stars:b===null?0:starsFor(b),coins:b===null?0:coinsFor(b)});
+ });
+ return{rows:rows,tot:tot,done:done,stars:stars,coins:coins,percent:Math.round(tot/20*100)};
+}
+function renderReport(){
+ var d=reportData(),dt=persianDateTime();
+ $("repName").textContent=store.name||"قهرمان";
+ $("repDate").textContent=dt.date;$("repTime").textContent=dt.time;
+ var html="";
+ d.rows.forEach(function(r){
+  html+="<tr><td>"+r.game+"</td><td>"+(r.score===null?"بازی نشده":fa(r.score)+" از ۵")+"</td><td>★ "+fa(r.stars)+" از ۳</td><td>"+fa(r.coins)+"</td></tr>";
+ });
+ html+='<tr class="total-row"><td>مجموع</td><td>'+fa(d.tot)+' از ۲۰ ('+fa(d.percent)+'٪)</td><td>★ '+fa(d.stars)+' از ۱۲</td><td>'+fa(d.coins)+'</td></tr>';
+ $("repBody").innerHTML=html;
+ $("repMsg").textContent=d.done===4?
+  "آفرین قهرمان! هر چهار بازی درس نهم فارسی را کامل کردی.":
+  "تا حالا "+fa(d.done)+" بازی از ۴ بازی را انجام داده‌ای؛ بقیه هم منتظر تواند قهرمان!";
+}
+
+/* ---------- offline PDF: draw report on canvas, embed as image ---------- */
+function roundRect(ctx,x,y,w,h,r){
+ ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
+ ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
+}
+function drawReportCanvas(){
+ var W=1240,H=1754,c=document.createElement("canvas");c.width=W;c.height=H;
+ var x=c.getContext("2d");
+ var grad=x.createLinearGradient(0,0,W,H);
+ grad.addColorStop(0,"#fff3fb");grad.addColorStop(.5,"#e8f7ff");grad.addColorStop(1,"#fff8e1");
+ x.fillStyle=grad;x.fillRect(0,0,W,H);
+ x.fillStyle="#ffffff";roundRect(x,60,60,W-120,H-120,48);x.fill();
+ x.strokeStyle="#ffca28";x.lineWidth=10;roundRect(x,60,60,W-120,H-120,48);x.stroke();
+ x.strokeStyle="#f8bbd0";x.lineWidth=4;x.setLineDash([14,12]);roundRect(x,92,92,W-184,H-184,38);x.stroke();x.setLineDash([]);
+ x.textAlign="center";x.direction="rtl";
+ /* open book motif */
+ x.save();x.translate(W/2,236);
+ x.beginPath();x.moveTo(0,-62);x.bezierCurveTo(-52,-92,-118,-94,-168,-74);x.lineTo(-168,66);x.bezierCurveTo(-118,46,-52,48,0,78);x.bezierCurveTo(52,48,118,46,168,66);x.lineTo(168,-74);x.bezierCurveTo(118,-94,52,-92,0,-62);x.closePath();
+ x.fillStyle="#ffffff";x.fill();x.strokeStyle="#7c4dff";x.lineWidth=8;x.stroke();
+ x.beginPath();x.moveTo(0,-62);x.lineTo(0,78);x.strokeStyle="#7c4dff";x.lineWidth=5;x.stroke();
+ x.strokeStyle="#ce93d8";x.lineWidth=7;x.lineCap="round";
+ [[-138,-36,-40,-24],[-138,-4,-40,8],[-138,28,-40,40],[40,-24,138,-36],[40,8,138,-4],[40,40,138,28]].forEach(function(l){
+  x.beginPath();x.moveTo(l[0],l[1]);x.quadraticCurveTo((l[0]+l[2])/2,l[1]-10,l[2],l[3]);x.stroke();
+ });
+ x.beginPath();
+ for(var i=0;i<10;i++){var ang=-Math.PI/2+i*Math.PI/5,rad=i%2?17:38,px2=Math.cos(ang)*rad,py2=-6+Math.sin(ang)*rad;i?x.lineTo(px2,py2):x.moveTo(px2,py2)}
+ x.closePath();x.fillStyle="#ffca28";x.fill();x.strokeStyle="#ff8f00";x.lineWidth=4;x.stroke();
+ x.restore();
+ x.fillStyle="#6a1b9a";x.font="bold 58px Tahoma, Arial";
+ x.fillText("کارنامهٔ بازی فارسی پنجم ـ درس نهم",W/2,420);
+ x.fillStyle="#7b5a8c";x.font="33px Tahoma, Arial";
+ x.fillText("«نام‌آوران دیروز، امروز، فردا» تا «گوش کن و بگو: پرواز روباه»",W/2,476);
+ var bg=x.createLinearGradient(320,0,920,0);bg.addColorStop(0,"#7c4dff");bg.addColorStop(1,"#e84393");
+ x.fillStyle=bg;roundRect(x,330,508,580,72,36);x.fill();
+ x.fillStyle="#fff";x.font="bold 40px Tahoma, Arial";
+ x.fillText("آموزگار: سارا مرادنژاد",W/2,558);
+ var d=reportData(),dt=persianDateTime();
+ x.fillStyle="#4a235a";x.font="bold 40px Tahoma, Arial";
+ x.fillText("نام دانش‌آموز: "+(store.name||"قهرمان"),W/2,656);
+ x.font="34px Tahoma, Arial";x.fillStyle="#6a1b9a";
+ x.fillText("تاریخ: "+dt.date+"    ساعت: "+dt.time,W/2,714);
+ var tx=140,tw=W-280,ty=776,rowH=94;
+ var cols=[{w:400,t:"بازی"},{w:210,t:"نمره از ۵"},{w:190,t:"ستاره"},{w:160,t:"سکه"}];
+ var hg=x.createLinearGradient(tx,0,tx+tw,0);hg.addColorStop(0,"#e84393");hg.addColorStop(1,"#7c4dff");
+ x.fillStyle=hg;roundRect(x,tx,ty,tw,rowH,22);x.fill();
+ x.fillStyle="#fff";x.font="bold 35px Tahoma, Arial";
+ var cx=tx+tw;
+ cols.forEach(function(col){x.fillText(col.t,cx-col.w/2,ty+60);cx-=col.w});
+ d.rows.forEach(function(r,i){
+  var y=ty+rowH*(i+1);
+  x.fillStyle=i%2?"#fff8ff":"#ffffff";x.fillRect(tx,y,tw,rowH);
+  x.strokeStyle="#f3e5f5";x.lineWidth=3;x.strokeRect(tx,y,tw,rowH);
+  x.fillStyle="#4a235a";x.font="bold 34px Tahoma, Arial";
+  cx=tx+tw;
+  x.fillText(r.game,cx-cols[0].w/2,y+60);
+  x.font="34px Tahoma, Arial";
+  x.fillText(r.score===null?"بازی نشده":fa(r.score)+" از ۵",cx-cols[0].w-cols[1].w/2,y+60);
+  x.fillText(fa(r.stars)+" از ۳",cx-cols[0].w-cols[1].w-cols[2].w/2,y+60);
+  x.fillText(fa(r.coins),cx-cols[0].w-cols[1].w-cols[2].w-cols[3].w/2,y+60);
+ });
+ var y2=ty+rowH*5;
+ x.fillStyle="#fff8e1";x.fillRect(tx,y2,tw,rowH);
+ x.strokeStyle="#ffca28";x.lineWidth=4;x.strokeRect(tx,y2,tw,rowH);
+ x.fillStyle="#e65100";x.font="bold 36px Tahoma, Arial";
+ cx=tx+tw;
+ x.fillText("مجموع",cx-cols[0].w/2,y2+60);
+ x.fillText(fa(d.tot)+" از ۲۰ ("+fa(d.percent)+"٪)",cx-cols[0].w-cols[1].w/2,y2+60);
+ x.fillText(fa(d.stars)+" از ۱۲",cx-cols[0].w-cols[1].w-cols[2].w/2,y2+60);
+ x.fillText(fa(d.coins),cx-cols[0].w-cols[1].w-cols[2].w-cols[3].w/2,y2+60);
+ x.fillStyle="#6a1b9a";x.font="bold 35px Tahoma, Arial";
+ x.fillText(d.done===4?"آفرین قهرمان! هر چهار بازی درس نهم را کامل کردی.":"قهرمان، ادامه بده تا هر چهار بازی کامل شود!",W/2,y2+rowH+74);
+ x.save();x.translate(W/2,1524);x.rotate(-.14);
+ x.strokeStyle="#1565c0";x.lineWidth=7;
+ x.beginPath();x.arc(0,0,138,0,7);x.stroke();
+ x.lineWidth=3;x.setLineDash([8,8]);x.beginPath();x.arc(0,0,116,0,7);x.stroke();x.setLineDash([]);
+ x.fillStyle="#1565c0";x.font="bold 36px Tahoma, Arial";
+ x.fillText("مهر آموزگار",0,-24);
+ x.font="bold 44px Tahoma, Arial";
+ x.fillText("خانم مرادنژاد",0,32);
+ x.font="27px Tahoma, Arial";
+ x.fillText("آفرین قهرمان فارسی",0,76);
+ x.restore();
+ return c;
+}
+function canvasToPdfBlob(canvas){
+ return new Promise(function(resolve){
+  canvas.toBlob(function(blob){
+   blob.arrayBuffer().then(function(buf){
+    var img=new Uint8Array(buf),enc=new TextEncoder(),parts=[],offsets=[],pos=0;
+    function push(bytes){parts.push(bytes);pos+=bytes.length}
+    function pushStr(s){push(enc.encode(s))}
+    pushStr("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
+    function obj(n,body){offsets[n]=pos;pushStr(n+" 0 obj\n");pushStr(body);pushStr("\nendobj\n")}
+    obj(1,"<< /Type /Catalog /Pages 2 0 R >>");
+    obj(2,"<< /Type /Pages /Kids [3 0 R] /Count 1 >>");
+    obj(3,"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im1 4 0 R >> >> /Contents 5 0 R >>");
+    offsets[4]=pos;
+    pushStr("4 0 obj\n<< /Type /XObject /Subtype /Image /Width "+canvas.width+" /Height "+canvas.height+
+     " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+img.length+" >>\nstream\n");
+    push(img);pushStr("\nendstream\nendobj\n");
+    var content="q 595 0 0 842 0 0 cm /Im1 Do Q";
+    obj(5,"<< /Length "+content.length+" >>\nstream\n"+content+"\nendstream");
+    var xref=pos,out="xref\n0 6\n0000000000 65535 f \n";
+    for(var i=1;i<=5;i++)out+=String(offsets[i]).padStart(10,"0")+" 00000 n \n";
+    out+="trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF";
+    pushStr(out);
+    resolve(new Blob(parts,{type:"application/pdf"}));
+   });
+  },"image/jpeg",.92);
+ });
+}
+$("pdfBtn").addEventListener("click",function(){
+ renderReport();SFX.click();
+ $("pdfHint").textContent="در حال ساختن فایل PDF کارنامه…";
+ canvasToPdfBlob(drawReportCanvas()).then(function(blob){
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="karname-farsi-dars9.pdf";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+  $("pdfHint").textContent="فایل PDF کارنامه دانلود شد قهرمان!";
+  SFX.good(880);
+ }).catch(function(){$("pdfHint").textContent="ساختن PDF نشد؛ یک بار دیگر دکمهٔ دانلود را بزن قهرمان."});
+});
+$("printBtn").addEventListener("click",function(){renderReport();SFX.click();window.print()});
+
+/* ---------- init ---------- */
+$("nameInput").value=store.name||"";
+setGender(store.gender||"girl");
+updateSoundBtn();refreshTotals();
+showScreen("screen-entry");
+</script>
+</body>
+</html>
